@@ -15,12 +15,12 @@
 <main>
 <section id="zh">
   <h1>隱私權政策</h1>
-  <p class="meta">生效日期：2026 年 11 月 9 日</p>
+  <p class="meta">生效日期：2026 年 11 月 30 日</p>
 
-  <p>「Novi」（以下稱本 App）是一款以離線為主的個人記事工具。我們的原則很簡單：<strong>你的記錄只存在你的手機上，我們看不到、也不會收集。</strong>唯一的例外是你自己打開的「AI 秘書」（Novi Pro 訂閱的功能），下面會寫清楚傳了什麼、傳給誰。</p>
+  <p>「Novi」（以下稱本 App）是一款以離線為主的個人記事工具。我們的原則很簡單：<strong>你的記錄只存在你的手機上，我們看不到、也不會收集。</strong>例外只有兩個，都要你自己同意才會開啟：「雲端 AI」和「AI 秘書」（Novi Pro 訂閱的功能）。下面會寫清楚傳了什麼、傳給誰。</p>
 
   <h2>我們收集什麼資料</h2>
-  <p><strong>開發者不保存你的任何資料。</strong>本 App 沒有帳號、沒有分析工具、沒有廣告，也沒有任何第三方 SDK。你輸入的作業、考試、行程、待辦、記帳與聊天訊息，全部只儲存在你裝置本機的資料庫中。只有在你打開「AI 秘書」時，才會有資料經過我們的伺服器（見下方「AI 秘書」）。</p>
+  <p><strong>開發者不保存你的任何資料。</strong>本 App 沒有帳號、沒有分析工具、沒有廣告，也沒有任何第三方 SDK。你輸入的作業、考試、行程、待辦、記帳與聊天訊息，全部只儲存在你裝置本機的資料庫中。只有在你開啟「雲端 AI」或「AI 秘書」時，才會有資料經過我們的伺服器（見下方兩節）。</p>
 
   <h2>資料儲存在哪裡</h2>
   <p>所有資料儲存在你的 iPhone 上，由 iOS 的沙盒保護。如果你有開啟 iCloud 裝置備份，這些資料會跟著 iOS 備份一起備份到你自己的 iCloud 帳號；我們無法存取該備份。</p>
@@ -29,13 +29,18 @@
   <p>本 App 使用 iOS 的「本機通知」提醒作業截止、考試與行程。提醒是在你的裝置上排程的，不會經過任何伺服器。你可以隨時在 iOS 設定中關閉通知。</p>
 
   <h2>網路連線</h2>
-  <p>「新聞」頁和附有新聞頭條的自訂簡報，會連線到新聞媒體的公開 RSS（法廣、中央社、鉅亨網、BBC 中文等）讀取標題；簡報的頭條可能由 iOS 在背景先抓好。點開文章時由 app 內的 Safari 瀏覽該媒體網站。這些連線由你的裝置直接發出，本 App 不會在中間經手，也不會傳送你的任何記錄。</p>
+  <p>「新聞」頁和附有新聞頭條的自訂簡報，會連線到新聞媒體的公開 RSS（ETtoday、中央社、經濟日報、科技新報等）讀取標題；簡報的頭條可能由 iOS 在背景先抓好。點開文章時由 app 內的 Safari 瀏覽該媒體網站。這些連線由你的裝置直接發出，本 App 不會在中間經手，也不會傳送你的任何記錄。</p>
   <p>備份檔和「記錯了」紀錄都存在手機上，只有你自己用分享功能傳出去時才會離開手機。</p>
   <h2>手機內建 AI</h2>
   <p>在支援 Apple Intelligence 的 iPhone 上，Novi 會用 Apple 內建在手機裡的語言模型理解比較難的句子、陪你聊天，聊天時也會參考你接下來幾天的行程。這些處理全部在你的手機上完成，句子和行程不會離開手機。你可以在「一般設定 → AI」關閉。</p>
 
+  <h2>雲端 AI（預設關閉，第一次使用時詢問）</h2>
+  <p>雲端 AI 讓 Novi 看懂說得不清楚的句子、在不確定時反問你，也能聊天。它預設關閉；第一次使用 Novi 時會問你一次，之後可以在「一般設定 → AI」隨時開關。沒有開啟時，Novi 不會把任何內容傳到雲端。</p>
+  <p>開啟後，Novi 有把握的句子仍然只在手機上處理；<strong>沒把握的句子和聊天</strong>才會送出。送出的內容是：<strong>你剛輸入的那一句話</strong>、<strong>最近幾則對話</strong>（讓 Novi 接得上你回答的問題）、<strong>未完成事項的標題</strong>，以及你設定的稱呼和語氣。這些內容透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷或回話。每天免費 30 次，用完後當天就不再傳送，改由手機上的規則處理。</p>
+  <p>為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest，伺服器會保存這次安裝的公開金鑰，裡面沒有任何個人資料。Novi 的伺服器不保存你傳送的內容，也不記錄在日誌中；為了計算每天的次數，只會用一個隨機產生、與你身分無關的安裝代碼計數，兩天後自動刪除。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型，並可能為了防止濫用保留最多 30 天。</p>
+
   <h2>AI 秘書（雲端，訂閱才有，預設關閉）</h2>
-  <p>AI 秘書是 Novi Pro 訂閱方案的功能，預設關閉；沒有訂閱或沒有打開時，Novi 不會把任何內容傳到雲端。在「一般設定 → AI」打開並同意說明後，Novi 會把<strong>你剛輸入的那一句話</strong>、<strong>未完成事項的標題</strong>（用來對應「改時間、完成、刪除」）、最近幾則對話、你選的語氣與暱稱，以及<strong>接下來 7 天的作業、考試、行程標題與時間</strong>和今明兩天的課表，透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷、回話、排計畫或寫自訂簡報的建議。</p>
+  <p>AI 秘書是 Novi Pro 訂閱方案的功能，預設關閉，要另外同意才會開啟。在「一般設定 → AI」打開並同意說明後，除了上面雲端 AI 會傳送的內容，Novi 還會把<strong>你剛輸入的那一句話</strong>、<strong>未完成事項的標題</strong>（用來對應「改時間、完成、刪除」）、最近幾則對話、你選的語氣與暱稱，以及<strong>接下來 7 天的作業、考試、行程標題與時間</strong>和今明兩天的課表，透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷、回話、排計畫或寫自訂簡報的建議。</p>
   <p>為了確認訂閱有效，App 會附上 Apple 簽署的訂閱證明，伺服器只當下驗證、不保存。為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest，伺服器會保存這次安裝的公開金鑰，裡面沒有任何個人資料。</p>
   <p>AI 秘書可以記住你在聊天中提到、之後還用得到的事（例如「數學是最弱的科目」，或你說「記住：…」的內容），最多 30 則。這些記憶只存在你的手機裡，聊天和寫簡報時才一起送出；在「設定 → 秘書記得的事」可以逐則刪除或全部清除。</p>
   <p>Novi 的伺服器不保存這些內容，也不記錄在日誌中；為了計算每天的使用次數上限，只會用一個隨機產生、與你身分無關的安裝代碼計數，兩天後自動刪除。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型，並可能為了防止濫用保留最多 30 天。你隨時可以關掉 AI 秘書或取消訂閱，之後就不會再傳送。</p>
@@ -47,7 +52,7 @@
   <p>在 App 內可以逐筆刪除。要刪除全部資料，直接從 iPhone 移除本 App 即可，所有資料會一併刪除。</p>
 
   <h2>兒童隱私</h2>
-  <p>本 App 不保存任何人的個人資料，包括 13 歲以下的兒童。AI 秘書預設關閉，需要訂閱並由使用者自己打開、同意。</p>
+  <p>本 App 不保存任何人的個人資料，包括 13 歲以下的兒童。雲端 AI 和 AI 秘書都預設關閉，要由使用者自己同意才會開啟；AI 秘書另外需要訂閱。</p>
 
   <h2>政策變更</h2>
   <p>若本政策有更新，會在本頁公告並更新生效日期。</p>
@@ -60,12 +65,12 @@
 
 <section id="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: November 9, 2026</p>
+  <p class="meta">Effective date: November 30, 2026</p>
 
-  <p>Novi (the "App") is an offline-first personal note-taking tool. The principle is simple: <strong>your records stay on your phone. We cannot see them and we do not collect them.</strong> The one exception is the AI secretary, a Novi Pro subscription feature you turn on yourself; what it sends, and to whom, is set out below.</p>
+  <p>Novi (the "App") is an offline-first personal note-taking tool. The principle is simple: <strong>your records stay on your phone. We cannot see them and we do not collect them.</strong> There are two exceptions, and each is on only if you agree to it: Cloud AI, and the AI secretary (a Novi Pro subscription feature). What they send, and to whom, is set out below.</p>
 
   <h2>What we collect</h2>
-  <p><strong>We keep none of your data.</strong> The App has no accounts, no analytics, no ads and no third-party SDKs. The homework, exams, events, to-dos, spending and chat messages you enter are stored only in a database on your device. Data passes through our server only if you turn on the AI secretary (see "AI secretary" below).</p>
+  <p><strong>We keep none of your data.</strong> The App has no accounts, no analytics, no ads and no third-party SDKs. The homework, exams, events, to-dos, spending and chat messages you enter are stored only in a database on your device. Data passes through our server only if you turn on Cloud AI or the AI secretary (see the two sections below).</p>
 
   <h2>Where your data lives</h2>
   <p>All data is kept on your iPhone, protected by the iOS app sandbox. If you have iCloud device backup turned on, this data is included in your own iOS backup; we have no access to that backup.</p>
@@ -74,13 +79,18 @@
   <p>The App uses iOS local notifications to remind you of due dates, exams and events. Reminders are scheduled on your device and never pass through a server. You can turn them off at any time in iOS Settings.</p>
 
   <h2>Network</h2>
-  <p>The News page, and custom briefs with headlines, connect to the publishers' public RSS feeds (BBC, CBC, CNA, Focus Taiwan, RFI and others) to read headlines; iOS may fetch a brief's headlines in the background ahead of time. Articles open in an in-app Safari view on the publisher's own site. Those connections go directly from your device; the App does not relay them and sends none of your records.</p>
+  <p>The News page, and custom briefs with headlines, connect to the publishers' public RSS feeds (BBC, CBC, ESPN, The Guardian, The Verge and others) to read headlines; iOS may fetch a brief's headlines in the background ahead of time. Articles open in an in-app Safari view on the publisher's own site. Those connections go directly from your device; the App does not relay them and sends none of your records.</p>
   <p>Backup files and the wrong-sentence log stay on your phone. They leave it only when you share them yourself.</p>
   <h2>On-device AI</h2>
   <p>On iPhones with Apple Intelligence, Novi uses Apple's language model built into the phone to read harder sentences and to chat, looking at your plans for the next few days while it does. All of this runs on your phone; your sentences and plans never leave it. You can turn it off in General Settings → AI.</p>
 
+  <h2>Cloud AI (off by default, asked once when you first use Novi)</h2>
+  <p>Cloud AI lets Novi follow lines that are not quite clear, ask you when it is unsure, and chat. It is off by default; Novi asks about it once when you first use the App, and you can turn it on or off at any time in General Settings → AI. With it off, Novi sends nothing to the cloud.</p>
+  <p>With it on, lines Novi is sure of are still handled on your phone alone; only <strong>lines it is unsure of, and chat,</strong> are sent. What is sent: <strong>the sentence you just typed</strong>, <strong>the last few messages</strong> (so Novi can follow your answer to its question), <strong>the titles of your open items</strong>, and the nickname and tone you chose. It goes through Novi's server on Cloudflare to Anthropic's Claude, which reads it or replies. 30 answers a day are free; after that nothing more is sent that day and the rules on your phone take over.</p>
+  <p>To confirm requests come from the real Novi, the App uses Apple's App Attest; the server keeps that install's public key, which contains no personal information. Novi's server does not store what you send or write it to its logs. To count each day's answers it keeps only a random install ID that is not linked to you, deleted after two days. Anthropic handles these requests under its commercial terms, does not use them to train models, and may keep them for up to 30 days to prevent abuse.</p>
+
   <h2>AI secretary (cloud, subscription only, off by default)</h2>
-  <p>The AI secretary comes with the Novi Pro subscription and is off by default; without the subscription, or with it switched off, Novi sends nothing to the cloud. If you turn it on in General Settings → AI and agree, Novi sends <strong>the sentence you just typed</strong>, <strong>the titles of your open items</strong> (to match "move", "done" and "delete"), the last few messages, the tone and nickname you chose, and <strong>the titles and times of your homework, exams and events for the next 7 days</strong> plus today's and tomorrow's classes, through Novi's server on Cloudflare to Anthropic's Claude, which reads it, replies, plans your week or writes advice for a custom brief.</p>
+  <p>The AI secretary comes with the Novi Pro subscription. It is off by default and needs its own agreement. If you turn it on in General Settings → AI and agree, then besides what Cloud AI sends, Novi also sends <strong>the sentence you just typed</strong>, <strong>the titles of your open items</strong> (to match "move", "done" and "delete"), the last few messages, the tone and nickname you chose, and <strong>the titles and times of your homework, exams and events for the next 7 days</strong> plus today's and tomorrow's classes, through Novi's server on Cloudflare to Anthropic's Claude, which reads it, replies, plans your week or writes advice for a custom brief.</p>
   <p>To confirm the subscription is active, the App includes Apple's signed proof of it, which the server checks on the spot and does not keep. To confirm requests come from the real Novi, the App uses Apple's App Attest; the server keeps that install's public key, which contains no personal information.</p>
   <p>The AI secretary can remember things you mention in chat that will matter later (such as "math is my weakest subject", or anything you say after "remember:"), up to 30 items. These are stored only on your iPhone and sent along only with chat and brief requests. Delete them one by one or all at once in Settings → What the secretary remembers.</p>
   <p>Novi's server does not store this content or write it to its logs. To count each day's usage limit it keeps only a random install ID that is not linked to you, deleted after two days. Anthropic handles these requests under its commercial terms, does not use them to train models, and may keep them for up to 30 days to prevent abuse. Turn off the AI secretary or cancel the subscription at any time and nothing more is sent.</p>
@@ -92,7 +102,7 @@
   <p>Items can be deleted one by one inside the App. To delete everything, remove the App from your iPhone; all of its data is deleted with it.</p>
 
   <h2>Children's privacy</h2>
-  <p>The App keeps no personal information about anyone, including children under 13. The AI secretary is off by default and needs a subscription, turning on and agreeing to.</p>
+  <p>The App keeps no personal information about anyone, including children under 13. Cloud AI and the AI secretary are both off by default and are turned on only when the user agrees; the AI secretary also needs a subscription.</p>
 
   <h2>Changes</h2>
   <p>Any update to this policy will be posted on this page with a new effective date.</p>
