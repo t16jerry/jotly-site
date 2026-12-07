@@ -45,17 +45,17 @@
   <h2>雲端 AI（預設關閉，第一次使用時詢問）</h2>
   <p>雲端 AI 讓 Novi 看懂說得不清楚的句子、在不確定時反問你，也能聊天。它預設關閉；第一次使用 Novi 時會問你一次，之後可以在「一般設定 → AI」隨時開關。沒有開啟時，Novi 不會把任何內容傳到雲端。</p>
   <p>開啟後，你在聊天輸入的句子會先交給雲端判斷，雲端沒有回應時才由手機上的規則處理。送出的內容是：<strong>你剛輸入的那一句話</strong>、<strong>最近幾則對話</strong>（讓 Novi 接得上你回答的問題）、<strong>未完成事項的標題</strong>，以及你設定的稱呼和語氣。如果你有 Novi Plus（包括早鳥禮），還會一併送出<strong>接下來 7 天未完成的作業、考試、行程和待辦的標題與時間</strong>、沒有日期的待辦、今明兩天的課表和每日小目標的進度，讓 Novi 回答時看得到你的行程。這些內容透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷或回話。免費版每天 30 次，用完後當天就不再傳送，改由手機處理。</p>
-  <p>為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest，伺服器會保存這次安裝的公開金鑰，裡面沒有任何個人資料。Novi Plus 的使用者，App 會附上 Apple 簽署的購買證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，6 小時後自動刪除。Novi 的伺服器不保存你傳送的內容，也不記錄在日誌中；為了計算每天的次數，只會用一個隨機產生、與你身分無關的安裝代碼計數，兩天後自動刪除。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型，並可能為了防止濫用保留最多 30 天。</p>
+  <p>為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest。伺服器會保存這次安裝的公開金鑰和當天已用的次數，跟一個隨機產生、與你身分無關的安裝代碼放在一起，不含任何個人資料；這次安裝 90 天沒有使用，這些就自動刪除。Novi Plus 的使用者，App 會附上 Apple 簽署的購買證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，6 小時後自動刪除。Apple 通知某筆購買已退款或撤銷時，伺服器會以雜湊值記下那筆購買，之後不再接受。Novi 的伺服器不保存你傳送的內容，也不記錄在日誌中。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型；一般在 30 天內刪除，但被 Anthropic 的安全系統判定可能違反其使用政策的內容，可能保留最多 2 年。</p>
   <p><strong>鎖定畫面的倒數卡片：</strong>開啟雲端 AI 後，為了在 Novi 沒有打開時也能準時開始和結束鎖定畫面的倒數卡片，App 會把接下來幾張卡片的代號、類型（例如考試、行程）和時間，以及 Apple 推播用的代碼和 App 的語言，傳到我們的伺服器保存。<strong>不會傳送標題</strong>，標題由手機上的卡片自己讀取。伺服器在最後一張卡片的時間過後約 9 小時刪除這些資料；你關閉雲端 AI 後，App 會通知伺服器刪除。</p>
 
   <h2>AI 秘書（雲端，訂閱才有，預設關閉）</h2>
-  <p>AI 秘書是 Novi Pro 訂閱方案的功能，預設關閉，要另外同意才會開啟。在「一般設定 → AI」打開並同意說明後，除了上面雲端 AI 會傳送的內容，Novi 還會把<strong>接下來 14 天的作業、考試、行程、待辦標題與時間</strong>、今明兩天的課表、<strong>各科目前的成績與目標</strong>、這週已完成的讀書時間，以及秘書記得的事，透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷、回話、排計畫或寫自訂簡報的建議。秘書主動提醒你排讀書時間或處理撞期時，App 會把那張提醒卡的內容（相關事項的標題和時間）送到伺服器，寫成 Novi 說的話。</p>
-  <p>為了確認訂閱有效，App 會附上 Apple 簽署的訂閱證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，1 小時後自動刪除。為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest，伺服器會保存這次安裝的公開金鑰，裡面沒有任何個人資料。</p>
+  <p>AI 秘書是 Novi Pro 訂閱方案的功能，預設關閉，要另外同意才會開啟：訂閱後 App 會先問你一次，你也可以之後在「一般設定 → AI」打開。付款本身不算同意。同意說明後，除了上面雲端 AI 會傳送的內容，Novi 還會把<strong>接下來 14 天的作業、考試、行程、待辦標題與時間</strong>、今明兩天的課表、<strong>各科目前的成績與目標</strong>、這週已完成的讀書時間，以及秘書記得的事，透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷、回話、排計畫或寫自訂簡報的建議。秘書主動提醒你排讀書時間或處理撞期時，App 會把那張提醒卡的內容（相關事項的標題和時間）送到伺服器，寫成 Novi 說的話。</p>
+  <p>為了確認訂閱有效，App 會附上 Apple 簽署的訂閱證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，1 小時後自動刪除。同一個訂閱每天最多在 5 個安裝使用（重裝 App 算一個新的安裝）；為了檢查這點，伺服器以雜湊值記下訂閱和安裝代碼，兩天後自動刪除。App Attest 的處理和上面雲端 AI 相同。</p>
   <p>AI 秘書可以記住你在聊天中提到、之後還用得到的事（例如「數學是最弱的科目」，或你說「記住：…」的內容），最多 30 則。這些記憶只存在你的手機裡，聊天和寫簡報時才一起送出；在「設定 → 秘書記得的事」可以逐則刪除或全部清除。</p>
-  <p>Novi 的伺服器不保存這些內容，也不記錄在日誌中；為了計算每天的使用次數上限，只會用一個隨機產生、與你身分無關的安裝代碼計數，兩天後自動刪除。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型，並可能為了防止濫用保留最多 30 天。你隨時可以關掉 AI 秘書或取消訂閱，之後就不會再傳送。</p>
+  <p>Novi 的伺服器不保存這些內容，也不記錄在日誌中；每天的次數和雲端 AI 一樣記在這次安裝的紀錄裡，90 天沒有使用就自動刪除。Anthropic 的處理方式和保存期限同上一節。你隨時可以關掉 AI 秘書或取消訂閱，之後就不會再傳送。</p>
 
   <h2>資料在哪裡處理</h2>
-  <p>Novi 的伺服器在 Cloudflare 上執行，Anthropic 是美國公司。開啟雲端 AI 或 AI 秘書後送出的內容，可能在你所在的國家或地區以外處理，包括美國。</p>
+  <p>Novi 的伺服器在 Cloudflare 上執行，Anthropic 是美國公司。開啟雲端 AI 或 AI 秘書後送出的內容，可能在你所在的國家或地區以外處理，包括美國。Cloudflare 會看到連線的 IP 位址；Novi 只用它限制同一來源在短時間內的請求次數，不另外保存。</p>
 
   <h2>天氣與位置</h2>
   <p>只有在你於「自訂簡報」打開天氣時，App 才會要求定位，並把四捨五入到約 1 公里的座標傳給 Apple 的 WeatherKit 查預報。這個請求不含姓名、帳號或你的記錄。App 只在手機上保留預報和地名，不保存座標。不開天氣就不會有這個連線。</p>
@@ -67,10 +67,13 @@
   <p>heynovi.app 由 GitHub Pages 託管。本網站不使用 cookie、分析或追蹤工具，也沒有嵌入第三方內容。你選的網站語言存在瀏覽器的 localStorage，只留在你的裝置上。首頁的打字示範在你的瀏覽器裡執行，不會送出你打的字。GitHub 會為了安全記錄造訪者的 IP 位址，詳見 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub 的說明</a>。</p>
 
   <h2>如何刪除資料</h2>
-  <p>在 App 內可以逐筆刪除。要刪除全部資料，直接從 iPhone 移除本 App 即可，所有資料會一併刪除。</p>
+  <p>在 App 內可以逐筆刪除。要刪除全部資料，直接從 iPhone 移除本 App 即可，手機上的資料會一併刪除。關閉雲端 AI 和 AI 秘書後就不再傳送；伺服器上這次安裝的紀錄 90 天沒有使用會自動刪除。</p>
 
   <h2>兒童隱私</h2>
-  <p>本 App 不保存任何人的個人資料，包括 13 歲以下的兒童。雲端 AI 和 AI 秘書都預設關閉，要由使用者自己同意才會開啟；AI 秘書另外需要訂閱。</p>
+  <p>雲端 AI 和 AI 秘書只提供給 13 歲以上的使用者，兩者都預設關閉，要使用者自己同意才會開啟；AI 秘書另外需要訂閱。未滿 13 歲請不要開啟。未滿你所在地成年年齡的使用者，開啟雲端功能或購買前請先取得父母或監護人同意。我們不會刻意收集 13 歲以下兒童的個人資料；家長如果發現孩子開啟了雲端功能，可以在「一般設定 → AI」關閉，或來信由我們協助。</p>
+
+  <h2>你的權利與負責人</h2>
+  <p>本政策的負責人是 Novi 的開發者 Jerry Tai（加拿大卑詩省）。你可以來信詢問我們持有哪些與你有關的資料，或要求更正、刪除，我們會在 30 天內回覆。對處理方式有疑慮時，也可以向你所在地的個人資料主管機關申訴（例如加拿大隱私專員辦公室）。</p>
 
   <h2>政策變更</h2>
   <p>若本政策有更新，會在本頁公告並更新生效日期。</p>
@@ -109,17 +112,17 @@
   <h2>Cloud AI (off by default, asked once when you first use Novi)</h2>
   <p>Cloud AI lets Novi follow lines that are not quite clear, ask you when it is unsure, and chat. It is off by default; Novi asks about it once when you first use the App, and you can turn it on or off at any time in General Settings → AI. With it off, Novi sends nothing to the cloud.</p>
   <p>With it on, the lines you type in chat go to the cloud first, and the rules on your phone take over only when the cloud does not answer. What is sent: <strong>the sentence you just typed</strong>, <strong>the last few messages</strong> (so Novi can follow your answer to its question), <strong>the titles of your open items</strong>, and the nickname and tone you chose. If you have Novi Plus (including the early-bird gift), Novi also sends <strong>the titles and times of your open homework, exams, events and to-dos for the next 7 days</strong>, undated to-dos, today's and tomorrow's classes and your daily goals' progress, so it can answer with your schedule in view. It goes through Novi's server on Cloudflare to Anthropic's Claude, which reads it or replies. The free plan has 30 answers a day; after that nothing more is sent that day and the phone takes over.</p>
-  <p>To confirm requests come from the real Novi, the App uses Apple's App Attest; the server keeps that install's public key, which contains no personal information. For Novi Plus, the App includes Apple's signed proof of purchase; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after 6 hours. Novi's server does not store what you send or write it to its logs. To count each day's answers it keeps only a random install ID that is not linked to you, deleted after two days. Anthropic handles these requests under its commercial terms, does not use them to train models, and may keep them for up to 30 days to prevent abuse.</p>
+  <p>To confirm requests come from the real Novi, the App uses Apple's App Attest. The server keeps that install's public key and the day's count of answers, filed under a random install ID that is not linked to you and contains no personal information; if the install goes unused for 90 days, they are deleted automatically. For Novi Plus, the App includes Apple's signed proof of purchase; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after 6 hours. When Apple reports that a purchase was refunded or revoked, the server records a hash of that purchase and stops accepting it. Novi's server does not store what you send or write it to its logs. Anthropic handles these requests under its commercial terms and does not use them to train models; it normally deletes them within 30 days, but content its safety systems flag as possibly violating its usage policy may be kept for up to 2 years.</p>
   <p><strong>Lock Screen countdown cards:</strong> with Cloud AI on, so that the countdown cards on your Lock Screen start and end on time while Novi is closed, the App sends our server the next few cards' IDs, kinds (such as exam or event) and times, along with Apple's push tokens and the App's language, and the server keeps them. <strong>Titles are not sent</strong>; each card reads its title on the phone. The server deletes this about 9 hours after the last card's time, and when you turn Cloud AI off, the App tells the server to delete it.</p>
 
   <h2>AI secretary (cloud, subscription only, off by default)</h2>
-  <p>The AI secretary comes with the Novi Pro subscription. It is off by default and needs its own agreement. If you turn it on in General Settings → AI and agree, then besides what Cloud AI sends, Novi also sends <strong>the titles and times of your homework, exams, events and to-dos for the next 14 days</strong>, today's and tomorrow's classes, <strong>each course's current grade and target</strong>, the study time ticked this week, and what the secretary remembers, through Novi's server on Cloudflare to Anthropic's Claude, which reads it, replies, plans your week or writes advice for a custom brief. When the secretary suggests study time or a fix for a clash, the App sends that card's facts (the titles and times involved) to the server so it can word what Novi says.</p>
-  <p>To confirm the subscription is active, the App includes Apple's signed proof of it; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after one hour. To confirm requests come from the real Novi, the App uses Apple's App Attest; the server keeps that install's public key, which contains no personal information.</p>
+  <p>The AI secretary comes with the Novi Pro subscription. It is off by default and needs its own agreement: the App asks you once after you subscribe, and you can also turn it on later in General Settings → AI. Paying is not agreeing. Once you agree, besides what Cloud AI sends, Novi also sends <strong>the titles and times of your homework, exams, events and to-dos for the next 14 days</strong>, today's and tomorrow's classes, <strong>each course's current grade and target</strong>, the study time ticked this week, and what the secretary remembers, through Novi's server on Cloudflare to Anthropic's Claude, which reads it, replies, plans your week or writes advice for a custom brief. When the secretary suggests study time or a fix for a clash, the App sends that card's facts (the titles and times involved) to the server so it can word what Novi says.</p>
+  <p>To confirm the subscription is active, the App includes Apple's signed proof of it; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after one hour. One subscription can be used on up to 5 installs a day (reinstalling the App counts as a new install); to check this, the server records hashes of the subscription and the install IDs, deleted after two days. App Attest works as described under Cloud AI.</p>
   <p>The AI secretary can remember things you mention in chat that will matter later (such as "math is my weakest subject", or anything you say after "remember:"), up to 30 items. These are stored only on your iPhone and sent along only with chat and brief requests. Delete them one by one or all at once in Settings → What the secretary remembers.</p>
-  <p>Novi's server does not store this content or write it to its logs. To count each day's usage limit it keeps only a random install ID that is not linked to you, deleted after two days. Anthropic handles these requests under its commercial terms, does not use them to train models, and may keep them for up to 30 days to prevent abuse. Turn off the AI secretary or cancel the subscription at any time and nothing more is sent.</p>
+  <p>Novi's server does not store this content or write it to its logs; the day's count is kept with the install's record, as for Cloud AI, and deleted after 90 days without use. Anthropic's handling and retention are as in the section above. Turn off the AI secretary or cancel the subscription at any time and nothing more is sent.</p>
 
   <h2>Where data is processed</h2>
-  <p>Novi's server runs on Cloudflare, and Anthropic is a US company. What is sent with Cloud AI or the AI secretary on may be processed outside your country or region, including in the United States.</p>
+  <p>Novi's server runs on Cloudflare, and Anthropic is a US company. What is sent with Cloud AI or the AI secretary on may be processed outside your country or region, including in the United States. Cloudflare sees the IP address of each connection; Novi uses it only to limit how many requests one source can make in a short time and does not keep it.</p>
 
   <h2>Weather and location</h2>
   <p>Only if you turn on weather in a custom brief, the App asks for your location and sends coordinates rounded to about one kilometre to Apple's WeatherKit for the forecast. That request contains no name, account or records of yours. The App keeps only the forecast and place name on your phone, not the coordinates. Without weather turned on, this connection never happens.</p>
@@ -131,10 +134,13 @@
   <p>heynovi.app is hosted on GitHub Pages. The site uses no cookies, analytics or trackers and embeds no third-party content. The site language you pick is saved in your browser's localStorage and stays on your device. The typing demo on the home page runs in your browser and sends nothing you type. GitHub logs visitors' IP addresses for security; see <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's documentation</a>.</p>
 
   <h2>Deleting your data</h2>
-  <p>Items can be deleted one by one inside the App. To delete everything, remove the App from your iPhone; all of its data is deleted with it.</p>
+  <p>Items can be deleted one by one inside the App. To delete everything, remove the App from your iPhone; the data on your phone is deleted with it. Once Cloud AI and the AI secretary are off, nothing more is sent, and the install's record on the server is deleted after 90 days without use.</p>
 
   <h2>Children's privacy</h2>
-  <p>The App keeps no personal information about anyone, including children under 13. Cloud AI and the AI secretary are both off by default and are turned on only when the user agrees; the AI secretary also needs a subscription.</p>
+  <p>Cloud AI and the AI secretary are for users aged 13 and over. Both are off by default and turn on only when the user agrees; the AI secretary also needs a subscription. If you are under 13, please don't turn them on. If you are under the age of majority where you live, get a parent's or guardian's permission before turning on cloud features or buying. We do not knowingly collect personal information from children under 13; a parent who finds that a child has turned on cloud features can turn them off in General Settings → AI, or email us for help.</p>
+
+  <h2>Your rights and who is responsible</h2>
+  <p>The person responsible for this policy is Novi's developer, Jerry Tai (British Columbia, Canada). Email us to ask what information we hold about you, or to have it corrected or deleted; we will answer within 30 days. If you have a concern about how it is handled, you can also complain to the privacy authority where you live (in Canada, the Office of the Privacy Commissioner).</p>
 
   <h2>Changes</h2>
   <p>Any update to this policy will be posted on this page with a new effective date.</p>
