@@ -1,6 +1,5 @@
-// Set this one line when Novi is approved, then every App Store button goes live:
-// const APP_STORE_URL = "https://apps.apple.com/app/id6829156001";
-const APP_STORE_URL = "";
+// Novi is on the App Store. The buttons on the page carry this link in the HTML too.
+const APP_STORE_URL = "https://apps.apple.com/app/id6829156001";
 
 (function () {
   "use strict";

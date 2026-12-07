@@ -310,9 +310,9 @@
     timetable: { zh: "課表和成績也交給我算。", en: "Timetable and grades, worked out." },
     wardrobe: { zh: "幫我挑一套？點衣服我就換。", en: "Pick an outfit and I'll change." },
     pro: { zh: "想要更多，看這裡。", en: "Want more? It's all here." },
-    privacy: { zh: "你的記錄留在手機裡，我不外傳。", en: "Your records stay on your phone." },
+    privacy: { zh: "你的記錄存在手機裡。", en: "Your records are stored on your phone." },
     support: { zh: "卡住了？問我就對了。", en: "Stuck? Ask me." },
-    bye: { zh: "上架那天見！", en: "See you on launch day!" },
+    bye: { zh: "App Store 見！", en: "See you on the App Store!" },
     worn: { zh: "好看嗎？", en: "How do I look?" },
     filed: { zh: "記好了！", en: "Got it!" },
     poke: [

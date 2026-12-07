@@ -3,7 +3,7 @@
   color-scheme: dark;
   --ink: #060A13; --ink-1: #0B1220; --ink-2: #111A2D; --ink-3: #19243B;
   --line: rgba(170, 200, 240, .13); --line-2: rgba(170, 200, 240, .24);
-  --text: #EDF3FB; --muted: #A3B4C9; --faint: #6F8098;
+  --text: #EDF3FB; --muted: #A3B4C9; --faint: #7D8EA6;
   --sky: #8FC4FF; --sky-2: #5C97E8; --blush: #F6BECB; --butter: #F3D9A4;
   --homework: #8FC4FF; --exam: #F2A8C0; --event: #8EDDB9; --todo: #F0C98A; --expense: #C3AEF2;
   --tone: var(--sky);
@@ -235,7 +235,7 @@ html.novi-missing .hero-stage .fallback, html:not(.js) .hero-stage .fallback { d
 .plan-card { position: relative; padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 6px; }
 .plan-card.best { background: linear-gradient(160deg, rgba(143, 196, 255, .18), rgba(246, 190, 203, .07)); border-color: rgba(143, 196, 255, .45); }
 .plan-card h3 { font: 700 16px/1.3 var(--display); color: var(--muted); letter-spacing: .02em; }
-.price { font: 600 clamp(38px, 4vw, 52px)/1.1 var(--serif); letter-spacing: -.02em; }
+.plan-card .price { font: 600 clamp(38px, 4vw, 52px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--text); }
 .price small { font: 600 15px/1 var(--body); color: var(--muted); letter-spacing: 0; }
 .plan-card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
 .plan-card .flag { align-self: flex-start; margin-bottom: 6px; padding: 5px 10px; border-radius: 8px; font: 800 11px/1 var(--display); letter-spacing: .1em; color: var(--ink); background: linear-gradient(120deg, var(--sky), #E2EEFF); }
@@ -250,6 +250,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 .compare thead th { font: 700 14px/1 var(--display); color: var(--muted); } .compare thead th.pro { color: var(--butter); }
 .compare td svg { width: 20px; height: 20px; margin: 0 auto; fill: none; stroke: var(--sky); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .compare td.none { color: var(--faint); }
+.compare tr.group th { padding: 22px 22px 8px; text-align: left; font: 700 12.5px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--butter); }
+.compare thead th:nth-child(3) { color: var(--text); }
 .pro-note { margin-top: 20px; }
 
 /* ---------- privacy ---------- */
@@ -259,7 +261,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 .vault a.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-weight: 700; }
 .trio { display: grid; gap: 12px; }
 .trio li { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; background: rgba(4, 8, 16, .45); border: 1px solid var(--line); font: 700 clamp(18px, 1.9vw, 24px)/1.25 var(--display); }
-.trio li::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--event) 18%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238EDDB9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 20px no-repeat; }
 
 /* ---------- support ---------- */
 .help { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 70px); align-items: start; }
