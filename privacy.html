@@ -19,7 +19,7 @@
 <main>
 <section id="zh">
   <h1>隱私權政策</h1>
-  <p class="meta">生效日期：2026 年 12 月 7 日</p>
+  <p class="meta">生效日期：2026 年 12 月 8 日</p>
 
   <p>「Novi」（以下稱本 App）是一款以離線為主的個人記事工具。我們的原則很簡單：<strong>你的記錄只存在你的手機上，我們不會收集。</strong>例外只有兩個，都要你自己同意才會開啟：「雲端 AI」和「AI 秘書」（Novi Pro 訂閱的功能）。下面會寫清楚傳了什麼、傳給誰、保存多久。</p>
 
@@ -28,6 +28,7 @@
 
   <h2>資料儲存在哪裡</h2>
   <p>所有資料儲存在你的 iPhone 上，由 iOS 的沙盒保護。如果你有開啟 iCloud 裝置備份，這些資料會跟著 iOS 備份一起備份到你自己的 iCloud 帳號；我們無法存取該備份。</p>
+  <p>允許 Novi 使用行事曆後，Novi 會在你預設的行事曆帳號裡建立一個「Novi」行事曆，把 Novi 的行程寫進去。那個帳號是 iCloud 時，這些行程（名稱和時間）會由 Apple 同步到你的 iCloud 和你的其他裝置；我們無法存取。</p>
 
   <h2>通知</h2>
   <p>本 App 使用 iOS 的「本機通知」提醒作業截止、考試與行程。提醒是在你的裝置上排程的，不會經過任何伺服器。你可以隨時在 iOS 設定中關閉通知。開啟雲端 AI 後，鎖定畫面的倒數卡片可能由我們的伺服器透過 Apple 的推播開始和結束，見「雲端 AI」一節。</p>
@@ -35,6 +36,7 @@
   <h2>網路連線</h2>
   <p>「新聞」頁和附有新聞頭條的自訂簡報，會連線到新聞媒體的公開 RSS（ETtoday、中央社、經濟日報、科技新報等）讀取標題；簡報的頭條可能由 iOS 在背景先抓好。點開文章時由 app 內的 Safari 瀏覽該媒體網站。這些連線由你的裝置直接發出，本 App 不會在中間經手，也不會傳送你的任何記錄。</p>
   <p>備份檔和「記錯了」紀錄都存在手機上，只有你自己用分享功能傳出去時才會離開手機。</p>
+  <p>為了提醒你更新，App 會不定時連到 Apple 的 iTunes 查詢服務（itunes.apple.com），查 App Store 上 Novi 的最新版本。這個請求只帶 Novi 的 App 識別碼和你所在的國家或地區，不含你的任何記錄。</p>
 
   <h2>語音輸入</h2>
   <p>第一次按聊天輸入列的麥克風時，iOS 會詢問麥克風和語音辨識的權限。手機支援時，語音在手機上辨識；不支援時，由 Apple 的語音辨識服務處理。辨識出的文字只會填進輸入框，你按送出之前不會傳到任何地方。</p>
@@ -45,6 +47,7 @@
   <h2>雲端 AI（預設關閉，第一次使用時詢問）</h2>
   <p>雲端 AI 讓 Novi 看懂說得不清楚的句子、在不確定時反問你，也能聊天。它預設關閉；第一次使用 Novi 時會問你一次，之後可以在「一般設定 → AI」隨時開關。沒有開啟時，Novi 不會把任何內容傳到雲端。</p>
   <p>開啟後，你在聊天輸入的句子會先交給雲端判斷，雲端沒有回應時才由手機上的規則處理。送出的內容是：<strong>你剛輸入的那一句話</strong>、<strong>最近幾則對話</strong>（讓 Novi 接得上你回答的問題）、<strong>未完成事項的標題</strong>，以及你設定的稱呼和語氣。如果你有 Novi Plus（包括早鳥禮），還會一併送出<strong>接下來 7 天未完成的作業、考試、行程和待辦的標題與時間</strong>、沒有日期的待辦、今明兩天的課表和每日小目標的進度，讓 Novi 回答時看得到你的行程。這些內容透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷或回話。免費版每天 30 次，用完後當天就不再傳送，改由手機處理。</p>
+  <p><strong>照片：</strong>你在聊天傳照片（例如課表）時，照片裡的文字由 Apple 的 Vision 在手機上讀出來。開啟雲端 AI 時，送出的是讀出來的文字，不會傳送照片本身。</p>
   <p>為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest。伺服器會保存這次安裝的公開金鑰和當天已用的次數，跟一個隨機產生、與你身分無關的安裝代碼放在一起，不含任何個人資料；這次安裝 90 天沒有使用，這些就自動刪除。Novi Plus 的使用者，App 會附上 Apple 簽署的購買證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，6 小時後自動刪除。Apple 通知某筆購買已退款或撤銷時，伺服器會以雜湊值記下那筆購買，之後不再接受。Novi 的伺服器不保存你傳送的內容，也不記錄在日誌中。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型；一般在 30 天內刪除，但被 Anthropic 的安全系統判定可能違反其使用政策的內容，可能保留最多 2 年。</p>
   <p><strong>鎖定畫面的倒數卡片：</strong>開啟雲端 AI 後，為了在 Novi 沒有打開時也能準時開始和結束鎖定畫面的倒數卡片，App 會把接下來幾張卡片的代號、類型（例如考試、行程）和時間，以及 Apple 推播用的代碼和 App 的語言，傳到我們的伺服器保存。<strong>不會傳送標題</strong>，標題由手機上的卡片自己讀取。伺服器在最後一張卡片的時間過後約 9 小時刪除這些資料；你關閉雲端 AI 後，App 會通知伺服器刪除。</p>
 
@@ -58,7 +61,7 @@
   <p>Novi 的伺服器在 Cloudflare 上執行，Anthropic 是美國公司。開啟雲端 AI 或 AI 秘書後送出的內容，可能在你所在的國家或地區以外處理，包括美國。Cloudflare 會看到連線的 IP 位址；Novi 只用它限制同一來源在短時間內的請求次數，不另外保存。</p>
 
   <h2>天氣與位置</h2>
-  <p>只有在你於「自訂簡報」打開天氣時，App 才會要求定位，並把四捨五入到約 1 公里的座標傳給 Apple 的 WeatherKit 查預報。這個請求不含姓名、帳號或你的記錄。App 只在手機上保留預報和地名，不保存座標。不開天氣就不會有這個連線。</p>
+  <p>你在「自訂簡報」打開天氣，或在聊天問天氣（例如「明天會下雨嗎」）時，App 會要求定位，並把四捨五入到約 1 公里的座標傳給 Apple 的 WeatherKit 查預報，再交給 Apple 的地理編碼服務查出所在城市的名稱。這些請求不含姓名、帳號或你的記錄。App 只在手機上保留預報和地名，不保存座標。沒有用到天氣，就不會有這些連線。</p>
 
   <h2>購買</h2>
   <p>Novi Plus 和 Novi Pro 透過 Apple 的 App Store 購買，付款由 Apple 處理，我們拿不到你的付款資料。</p>
@@ -86,7 +89,7 @@
 
 <section id="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: December 7, 2026</p>
+  <p class="meta">Effective date: December 8, 2026</p>
 
   <p>Novi (the "App") is an offline-first personal note-taking tool. The principle is simple: <strong>your records stay on your phone, and we do not collect them.</strong> There are two exceptions, and each is on only if you agree to it: Cloud AI, and the AI secretary (a Novi Pro subscription feature). What they send, to whom, and for how long it is kept is set out below.</p>
 
@@ -95,6 +98,7 @@
 
   <h2>Where your data lives</h2>
   <p>All data is kept on your iPhone, protected by the iOS app sandbox. If you have iCloud device backup turned on, this data is included in your own iOS backup; we have no access to that backup.</p>
+  <p>Once you let Novi use your calendar, it creates a "Novi" calendar in your default calendar account and writes Novi's plans there. If that account is iCloud, Apple syncs those plans (names and times) to your iCloud and your other devices; we have no access to them.</p>
 
   <h2>Notifications</h2>
   <p>The App uses iOS local notifications to remind you of due dates, exams and events. Reminders are scheduled on your device and never pass through a server. You can turn them off at any time in iOS Settings. With Cloud AI on, the countdown cards on your Lock Screen may be started and ended by our server through Apple's push service; see the Cloud AI section.</p>
@@ -102,6 +106,7 @@
   <h2>Network</h2>
   <p>The News page, and custom briefs with headlines, connect to the publishers' public RSS feeds (BBC, CBC, ESPN, The Guardian, The Verge and others) to read headlines; iOS may fetch a brief's headlines in the background ahead of time. Articles open in an in-app Safari view on the publisher's own site. Those connections go directly from your device; the App does not relay them and sends none of your records.</p>
   <p>Backup files and the wrong-sentence log stay on your phone. They leave it only when you share them yourself.</p>
+  <p>To tell you about updates, the App now and then asks Apple's iTunes lookup service (itunes.apple.com) for Novi's latest version on the App Store. That request carries only Novi's app identifier and your country or region, none of your records.</p>
 
   <h2>Voice input</h2>
   <p>The first time you tap the microphone in the chat bar, iOS asks for Microphone and Speech Recognition access. Speech is recognised on the phone where it supports that, and otherwise by Apple's speech recognition service. The words only fill the input field; nothing is sent anywhere until you tap Send.</p>
@@ -112,6 +117,7 @@
   <h2>Cloud AI (off by default, asked once when you first use Novi)</h2>
   <p>Cloud AI lets Novi follow lines that are not quite clear, ask you when it is unsure, and chat. It is off by default; Novi asks about it once when you first use the App, and you can turn it on or off at any time in General Settings → AI. With it off, Novi sends nothing to the cloud.</p>
   <p>With it on, the lines you type in chat go to the cloud first, and the rules on your phone take over only when the cloud does not answer. What is sent: <strong>the sentence you just typed</strong>, <strong>the last few messages</strong> (so Novi can follow your answer to its question), <strong>the titles of your open items</strong>, and the nickname and tone you chose. If you have Novi Plus (including the early-bird gift), Novi also sends <strong>the titles and times of your open homework, exams, events and to-dos for the next 7 days</strong>, undated to-dos, today's and tomorrow's classes and your daily goals' progress, so it can answer with your schedule in view. It goes through Novi's server on Cloudflare to Anthropic's Claude, which reads it or replies. The free plan has 30 answers a day; after that nothing more is sent that day and the phone takes over.</p>
+  <p><strong>Photos:</strong> when you send a photo in chat (a timetable, say), Apple's Vision reads the text in it on your phone. With Cloud AI on, what is sent is that text, never the photo itself.</p>
   <p>To confirm requests come from the real Novi, the App uses Apple's App Attest. The server keeps that install's public key and the day's count of answers, filed under a random install ID that is not linked to you and contains no personal information; if the install goes unused for 90 days, they are deleted automatically. For Novi Plus, the App includes Apple's signed proof of purchase; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after 6 hours. When Apple reports that a purchase was refunded or revoked, the server records a hash of that purchase and stops accepting it. Novi's server does not store what you send or write it to its logs. Anthropic handles these requests under its commercial terms and does not use them to train models; it normally deletes them within 30 days, but content its safety systems flag as possibly violating its usage policy may be kept for up to 2 years.</p>
   <p><strong>Lock Screen countdown cards:</strong> with Cloud AI on, so that the countdown cards on your Lock Screen start and end on time while Novi is closed, the App sends our server the next few cards' IDs, kinds (such as exam or event) and times, along with Apple's push tokens and the App's language, and the server keeps them. <strong>Titles are not sent</strong>; each card reads its title on the phone. The server deletes this about 9 hours after the last card's time, and when you turn Cloud AI off, the App tells the server to delete it.</p>
 
@@ -125,7 +131,7 @@
   <p>Novi's server runs on Cloudflare, and Anthropic is a US company. What is sent with Cloud AI or the AI secretary on may be processed outside your country or region, including in the United States. Cloudflare sees the IP address of each connection; Novi uses it only to limit how many requests one source can make in a short time and does not keep it.</p>
 
   <h2>Weather and location</h2>
-  <p>Only if you turn on weather in a custom brief, the App asks for your location and sends coordinates rounded to about one kilometre to Apple's WeatherKit for the forecast. That request contains no name, account or records of yours. The App keeps only the forecast and place name on your phone, not the coordinates. Without weather turned on, this connection never happens.</p>
+  <p>When you turn on weather in a custom brief, or ask about the weather in chat ("will it rain tomorrow?"), the App asks for your location, sends coordinates rounded to about one kilometre to Apple's WeatherKit for the forecast, and asks Apple's geocoding service for the name of the city you are in. These requests contain no name, account or records of yours. The App keeps only the forecast and place name on your phone, not the coordinates. If you never use weather, these connections never happen.</p>
 
   <h2>Purchases</h2>
   <p>Novi Plus and Novi Pro are bought through Apple's App Store. Apple handles the payment; we never receive your payment details.</p>
