@@ -48,22 +48,22 @@
   <div class="consent" id="consent-zh">
     <p>使用 AI 秘書時，以下內容會傳到 Novi 的伺服器，再交給 Anthropic 的 Claude 處理：</p>
     <ul>
-      <li>你輸入的句子、照片裡讀到的文字和最近幾句對話</li>
+      <li>你輸入的句子、照片裡讀到的文字，和最近最多 16 句對話（含 Novi 的回覆）</li>
       <li>未完成的作業、考試、行程和待辦（名稱和時間）</li>
-      <li>今天和明天的課表</li>
+      <li>今天和明天的課表（含教室）；在聊天裡改課表時，會送整週課表和學期日期</li>
       <li>Apple 行事曆的活動（名稱和時間，只在「行程」顯示行事曆時）</li>
       <li>目標進度、各科成績和這週的讀書時間</li>
       <li>排出遊攻略時填的地點、日期、交通方式和偏好</li>
       <li>你設定的稱呼和語氣</li>
       <li>秘書記得的事</li>
     </ul>
-    <p>這些內容用於聊天、安排計畫，以及在簡報中提供建議。秘書記得的事只存在這支手機，可隨時刪除。</p>
-    <p>Novi 不會儲存上面這些內容，Anthropic 也不會用於訓練模型。鎖定畫面的倒數只把類別和時間（不含名稱）存在伺服器，用來準時顯示；倒數結束或關閉 AI 秘書時刪除。</p>
+    <p>這些內容用於聊天、安排計畫，以及在簡報中提供建議。秘書記得的事只存在這支手機，關掉 AI 也能隨時查看和刪除。</p>
+    <p>Novi 不會儲存上面這些內容，Anthropic 也不會用於訓練模型。鎖定畫面的倒數會把類別、時間、卡片代號和推播用的代碼（不含名稱）存在伺服器，用來準時顯示；倒數結束或關閉 AI 秘書時刪除。</p>
   </div>
   <h3>補充說明</h3>
   <ul>
     <li><strong>什麼時候送出：</strong>只有在 AI 秘書開啟時：你在聊天送出一句話，或從其他 App 分享文字、連結或圖片到 Novi（圖片只送讀到的文字）；請秘書排計畫或修改行程；秘書準備主動提醒（例如安排讀書時間、提醒撞期）；你設定了含「AI 秘書的建議」的簡報時，App 在打開或背景更新時先準備建議；或你在出遊攻略按「開始排」。</li>
-    <li><strong>最近幾句對話：</strong>最多十幾句，包含 Novi 自己的回覆，例如天氣回答裡的城市名稱。</li>
+    <li><strong>最近幾句對話：</strong>最多 16 句，包含 Novi 自己的回覆，例如天氣回答裡的城市名稱。</li>
     <li><strong>課表：</strong>課表包含課名、時間和教室。你在聊天要求修改課表時，會送出整份每週課表和學期日期，讓 AI 找到要改的那一堂。</li>
     <li><strong>出遊攻略：</strong>除了你填寫的地點、日期、交通方式和偏好，也會送出那幾天已排好的行程和課程（名稱和時間）、「行程」顯示行事曆時那幾天的 Apple 行事曆活動（名稱和時間），以及秘書記得的事，讓攻略避開忙碌的時段。</li>
     <li><strong>照片：</strong>照片裡的文字由 Apple 的 Vision 在手機上讀取，送出的只有讀到的文字，不會傳送照片本身。</li>
@@ -71,9 +71,9 @@
     <li><strong>每日次數：</strong>AI 秘書每天有次數上限，依方案不同，「我的 → 一般設定 → AI」會顯示今天還剩幾次。次數是上限，不是保證。當天次數用完時，改由手機上的功能處理（見「手機內建 AI」）；全站當天的額度用完、伺服器忙碌或無法連線時，AI 秘書會暫停，Novi 會問你要不要改用不需要網路的規則模式。</li>
     <li><strong>方案確認：</strong>免費方案和 Novi Pro 送出的內容相同。差別只有：Novi Pro 的請求會附上 Apple 簽署的訂閱證明；早鳥用戶和 2.0 以前買過 Novi Plus 的人，會附上 Apple 簽署的首次下載證明或購買證明，讓伺服器確認方案。這些證明的內容由 Apple 定義（例如交易編號、商品、日期和商店地區），伺服器只保存它們的雜湊值。Novi Pro 每天可用的次數較多，部分請求使用較強的模型。</li>
     <li><strong>App Attest：</strong>每個請求都附上 Apple App Attest 的簽章，證明請求來自真正的 Novi。伺服器保存的相關紀錄見「伺服器保存的紀錄」。</li>
-    <li><strong>秘書記得的事：</strong>秘書會記住你在聊天中提到、之後用得到的事，存在這支手機，在秘書回話或排計畫時一併送出。AI 秘書開啟時，可以到「我的 → 一般設定 → AI → 秘書記得的事」向左滑逐則刪除，或按「全部清除」。關閉 AI 秘書不會清除這些內容；刪除 App 時會一併刪除。</li>
+    <li><strong>秘書記得的事：</strong>秘書會記住你在聊天中提到、之後用得到的事，存在這支手機，在秘書回話或排計畫時一併送出。不論 AI 秘書有沒有開啟，都可以到「我的 → 一般設定 → AI → 秘書記得的事」查看，向左滑逐則刪除，或按「全部清除」。關閉 AI 秘書不會自動清除這些內容；刪除 App 時會一併刪除。</li>
     <li><strong>Anthropic 的處理：</strong>Anthropic 依其商業條款處理這些請求，不會拿來訓練模型。一般在 30 天內刪除；被 Anthropic 的安全系統判定可能違反其使用政策的內容，可能保留最多 2 年。</li>
-    <li><strong>關閉之後：</strong>關閉 AI 秘書後，App 不再送出內容，並在下次同步時（例如下次打開 Novi 或修改行程時）通知伺服器刪除鎖定畫面倒數的紀錄。</li>
+    <li><strong>關閉之後：</strong>關閉 AI 秘書後，App 不再送出內容，並立刻通知伺服器刪除鎖定畫面倒數的紀錄；當下沒有網路時，會在下次同步時（例如下次打開 Novi 或修改行程時）再通知。</li>
   </ul>
 
   <h2>鎖定畫面的倒數</h2>
@@ -138,7 +138,7 @@
   <p>每一項都可以在 iPhone 的「設定 → Novi」關閉。</p>
 
   <h2>兒童隱私</h2>
-  <p>AI 秘書只提供給 13 歲以上的使用者，未滿 13 歲請不要開啟。未滿你所在地成年年齡的使用者，開啟 AI 秘書或購買前，請先取得父母或監護人同意。我們不會刻意收集 13 歲以下兒童的個人資料；家長發現孩子開啟了 AI 秘書，可以在「我的 → 一般設定 → AI」關閉，或來信由我們協助。</p>
+  <p>開始使用 Novi 時，App 會問你的出生年份。這個答案只存在手機上，不會送出。AI 秘書只提供給 13 歲以上的使用者：未滿 13 歲不能開啟 AI 秘書，鎖定畫面的倒數也只在手機上執行，不經過我們的伺服器。未滿你所在地成年年齡的使用者，開啟 AI 秘書或購買前，請先取得父母或監護人同意。我們不會在知情的情況下收集 13 歲以下兒童的個人資料，並遵守美國《兒童線上隱私保護法》（COPPA）等兒童隱私法規；家長發現孩子開啟了 AI 秘書，可以在「我的 → 一般設定 → AI」關閉，或來信由我們協助。</p>
 
   <h2>你的權利與負責人</h2>
   <p>本政策的負責人是 Novi 的開發者 Jerry Tai（加拿大卑詩省）。你可以來信詢問我們持有哪些與你有關的資料，或要求更正、刪除，我們會在 30 天內回覆。對處理方式有疑慮時，也可以向你所在地的個人資料主管機關申訴（例如加拿大隱私專員辦公室）。</p>
@@ -161,7 +161,7 @@
     <li>Novi Plus 可以在 App 內購買。伺服器的處理方式、保存期限和 Anthropic 的處理，與上文相同。</li>
   </ul>
 
-  <p class="meta">更新紀錄：2026 年 12 月 11 日，配合 Novi 2.0 改寫（AI 秘書一個開關、出遊攻略、匯率、伺服器保存的紀錄）。2026 年 12 月 8 日，補充照片、行事曆、天氣和更新檢查。2026 年 12 月 7 日，配合伺服器更新。</p>
+  <p class="meta">更新紀錄：2026 年 12 月 11 日，配合 Novi 2.0 改寫（AI 秘書一個開關、出遊攻略、匯率、伺服器保存的紀錄、開始使用時的年齡問題）。2026 年 12 月 8 日，補充照片、行事曆、天氣和更新檢查。2026 年 12 月 7 日，配合伺服器更新。</p>
 </section>
 
 <hr>
@@ -192,22 +192,22 @@
   <div class="consent" id="consent-en">
     <p>When you use the AI secretary, the following is sent to Novi's server and passed to Anthropic's Claude:</p>
     <ul>
-      <li>What you type, text read from your photos, and the last few lines of the conversation</li>
+      <li>What you type, text read from your photos, and up to the last 16 lines of the conversation (Novi's replies included)</li>
       <li>Your unfinished homework, exams, plans and to-dos (names and times)</li>
-      <li>Today's and tomorrow's timetable</li>
+      <li>Today's and tomorrow's timetable (rooms included); when you change your timetable in chat, the whole week's timetable and your term dates</li>
       <li>Apple Calendar events (names and times, only when Plans shows your calendar)</li>
       <li>Goal progress, course grades and this week's study time</li>
       <li>The place, dates, transport and preferences you enter for a trip plan</li>
       <li>The name and tone you set for Novi</li>
       <li>What the secretary remembers</li>
     </ul>
-    <p>It is used to chat, plan with you and add advice to your briefs. What the secretary remembers is stored only on this iPhone and can be deleted at any time.</p>
-    <p>Novi does not store the content above, and Anthropic does not use it to train models. For Lock Screen countdowns, only each item's type and time (never its name) are kept on the server so they start on time; they are deleted when the countdown ends or when you turn off the AI secretary.</p>
+    <p>It is used to chat, plan with you and add advice to your briefs. What the secretary remembers is stored only on this iPhone; you can view and delete it at any time, even with the AI off.</p>
+    <p>Novi does not store the content above, and Anthropic does not use it to train models. For Lock Screen countdowns, each item's type, time, card ID and push token (never its name) are kept on the server so they start on time; they are deleted when the countdown ends or when you turn off the AI secretary.</p>
   </div>
   <h3>More detail</h3>
   <ul>
     <li><strong>When it is sent:</strong> only while the AI secretary is on: when you send a line in chat, or share text, a link or an image to Novi from another app (for an image, only the text read from it); when you ask the secretary to plan or change something; when the secretary gets a suggestion ready on its own (study time, a clash); when a brief has "AI secretary's advice" on, as the App prepares it on opening or in a background refresh; or when you tap "Plan it" on a trip.</li>
-    <li><strong>The last few lines:</strong> up to a dozen or so, including Novi's own replies, such as the city name in a weather answer.</li>
+    <li><strong>The last few lines:</strong> up to 16, including Novi's own replies, such as the city name in a weather answer.</li>
     <li><strong>Timetable:</strong> your timetable includes class names, times and rooms. When you ask in chat to change your timetable, the whole weekly timetable and the term dates are sent so the AI can find the class to change.</li>
     <li><strong>Trip plans:</strong> besides the place, dates, transport and preferences you enter, the plans and classes already on those days (names and times), the Apple Calendar events on those days when Plans shows your calendar (names and times), and what the secretary remembers are sent so the trip avoids your busy times.</li>
     <li><strong>Photos:</strong> Apple's Vision reads the text in a photo on your phone. Only that text is sent, never the photo itself.</li>
@@ -215,9 +215,9 @@
     <li><strong>Daily answers:</strong> the AI secretary has a daily limit that depends on your plan; Me → General settings → AI shows how many are left today. The limit is a ceiling, not a promise. When your answers for the day are used up, the features on your phone take over (see "On-device AI"); when the whole service has used up the day's budget, or the server is busy or can't be reached, the AI secretary pauses and Novi asks whether to switch to rules mode, which needs no network.</li>
     <li><strong>Plan checks:</strong> the free plan and Novi Pro send the same content. The only differences: Novi Pro requests include Apple's signed proof of the subscription, and early users and people who bought Novi Plus before 2.0 include Apple's signed proof of first download or purchase, so the server can confirm the plan. Apple defines what these proofs contain (such as transaction IDs, the product, dates and the storefront); the server keeps only hashes of them. Novi Pro gives more answers a day and uses a stronger model for some requests.</li>
     <li><strong>App Attest:</strong> each request carries an Apple App Attest signature showing it comes from the real Novi. What the server keeps for this is listed under "What the server keeps".</li>
-    <li><strong>What the secretary remembers:</strong> the secretary keeps things you mention in chat that will matter later. They are stored on this iPhone and sent along when the secretary replies or plans. While the AI secretary is on, delete them in Me → General settings → AI → What the secretary remembers, by swiping left or with "Clear all". Turning off the AI secretary does not clear them; removing the App deletes them.</li>
+    <li><strong>What the secretary remembers:</strong> the secretary keeps things you mention in chat that will matter later. They are stored on this iPhone and sent along when the secretary replies or plans. Whether the AI secretary is on or off, see them in Me → General settings → AI → What the secretary remembers, and delete them by swiping left or with "Clear all". Turning off the AI secretary does not clear them by itself; removing the App deletes them.</li>
     <li><strong>Anthropic:</strong> Anthropic handles these requests under its commercial terms and does not use them to train models. It normally deletes them within 30 days; content its safety systems flag as possibly violating its usage policy may be kept for up to 2 years.</li>
-    <li><strong>After you turn it off:</strong> the App sends nothing more, and at its next sync (for example the next time you open Novi or change a plan) it tells the server to delete its Lock Screen countdown records.</li>
+    <li><strong>After you turn it off:</strong> the App sends nothing more and tells the server at once to delete its Lock Screen countdown records; if there is no connection at that moment, it tells the server at its next sync (for example the next time you open Novi or change a plan).</li>
   </ul>
 
   <h2>Lock Screen countdowns</h2>
@@ -282,7 +282,7 @@
   <p>You can turn any of these off in iPhone Settings → Novi.</p>
 
   <h2>Children's privacy</h2>
-  <p>The AI secretary is for users aged 13 and over. If you are under 13, please don't turn it on. If you are under the age of majority where you live, get a parent's or guardian's permission before turning on the AI secretary or buying anything. We do not knowingly collect personal information from children under 13. A parent who finds that a child has turned on the AI secretary can turn it off in Me → General settings → AI, or email us for help.</p>
+  <p>When you start using Novi, it asks for your birth year. The answer stays on your phone and is never sent. The AI secretary is for users aged 13 and over: under 13, it can't be turned on, and the Lock Screen countdown runs on the phone only, without our server. If you are under the age of majority where you live, get a parent's or guardian's permission before turning on the AI secretary or buying anything. We do not knowingly collect personal information from children under 13, and we follow children's privacy laws such as the US Children's Online Privacy Protection Act (COPPA). A parent who finds that a child has turned on the AI secretary can turn it off in Me → General settings → AI, or email us for help.</p>
 
   <h2>Your rights and who is responsible</h2>
   <p>The person responsible for this policy is Novi's developer, Jerry Tai (British Columbia, Canada). Email us to ask what information we hold about you, or to have it corrected or deleted; we will answer within 30 days. If you have a concern about how it is handled, you can also complain to the privacy authority where you live (in Canada, the Office of the Privacy Commissioner).</p>
@@ -305,7 +305,7 @@
     <li>Novi Plus can be bought in the App. The server's handling and retention, and Anthropic's handling, are as described above.</li>
   </ul>
 
-  <p class="meta">Changes: December 11, 2026, rewritten for Novi 2.0 (one AI secretary switch, trip plans, exchange rates, what the server keeps). December 8, 2026, added photos, calendar, weather and the update check. December 7, 2026, updated for the server's changes.</p>
+  <p class="meta">Changes: December 11, 2026, rewritten for Novi 2.0 (one AI secretary switch, trip plans, exchange rates, what the server keeps, the age question at the start). December 8, 2026, added photos, calendar, weather and the update check. December 7, 2026, updated for the server's changes.</p>
 </section>
 </main>
 

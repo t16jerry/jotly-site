@@ -282,7 +282,7 @@ FAQ_ZH = [
     ("怎麼用？", HOWTO_ZH),
     ("判斷錯類型怎麼辦？", "<p>到該筆所在的列表點它，就能改類型、時間和備註。</p>"),
     ("提醒什麼時候來？", "<p>作業：截止前 1 天、前 2 小時。考試：前 3 天、前 1 天、前 1 小時。行程：前 1 小時和前 5 分鐘。每一種都能在「設定」改時間和次數。有日期的待辦：時間到。要先在「設定」開啟通知。</p>"),
-    ("AI 秘書是什麼？", "<p>每個人都有免費的 AI 秘書。它看你接下來的行程、課業和行事曆，先把讀書和複習時間排好，撞期時建議新時段，沒做到的會幫你改時間，每週日排好下一週。每一項都要你按下確認才會加入或移動。</p>"),
+    ("AI 秘書是什麼？", "<p>Novi 2.0 起，每個人都有免費的 AI 秘書。它看你接下來的行程、課業和行事曆，先把讀書和複習時間排好，撞期時建議新時段，沒做到的會幫你改時間，每週日排好下一週。每一項都要你按下確認才會加入或移動。2.0 以前的版本，AI 秘書屬於 Novi Pro。</p>"),
     ("資料會不會不見？", "<p>資料存在手機本機；移除 App 會一併刪除。開啟 iCloud 裝置備份可以跟著備份，也能在「我的 → 齒輪 → 資料與備份」免費把全部資料存成一個檔案。</p>"),
     ("換手機或重裝後，Novi Pro 不見了？", "<p>用同一個 Apple 帳號打開「我的 → 齒輪 → 我的方案」，按「恢復購買」，不會再收一次錢。</p>"),
     ("怎麼取消訂閱？", "<p>到 iPhone 的「設定 → Apple 帳號 → 訂閱」取消。這一期結束前仍可使用，之後 AI 回到免費版的用量，其他功能照常免費。</p>"),
@@ -294,7 +294,7 @@ FAQ_EN = [
     ("How do I use it?", HOWTO_EN),
     ("It picked the wrong type", "<p>Tap the item in its list to change the type, time and notes.</p>"),
     ("When do reminders arrive?", "<p>Homework: 1 day and 2 hours before. Exams: 3 days, 1 day and 1 hour before. Events: 1 hour and 5 minutes before. Each kind can be changed in Settings. Dated to-dos: at the time. Turn on notifications in Settings first.</p>"),
-    ("What is the AI secretary?", "<p>Everyone gets the AI secretary, free. It looks at what's coming up, your schoolwork and your calendar, plans study and review time ahead, suggests a new time when plans clash, moves what you missed, and plans next week every Sunday. Nothing is added or moved until you confirm it.</p>"),
+    ("What is the AI secretary?", "<p>From Novi 2.0, everyone gets the AI secretary, free. It looks at what's coming up, your schoolwork and your calendar, plans study and review time ahead, suggests a new time when plans clash, moves what you missed, and plans next week every Sunday. Nothing is added or moved until you confirm it. Before 2.0, the AI secretary comes with Novi Pro.</p>"),
     ("Will I lose my data?", "<p>Data lives on your phone; deleting the App deletes it. iCloud device backup includes it, and Me → gear → Data &amp; Backup saves everything to one file, free.</p>"),
     ("Novi Pro is gone after a new phone or a reinstall", "<p>With the same Apple Account, open Me → gear → My Plan and tap Restore purchases. You won't be charged again.</p>"),
     ("How do I cancel the subscription?", "<p>In iPhone Settings → Apple Account → Subscriptions. Pro works until the period ends; then the AI goes back to the free plan's use, and everything else stays free.</p>"),
@@ -314,8 +314,8 @@ zh_faq, en_faq = faq(FAQ_ZH), faq(FAQ_EN)
 # ---------- plans: the 2.0 app's own table (Pro.swift, PlanTable) ----------
 PLANS = [
     ("", "免費", "Free",
-     "AI 秘書、記事、提醒、課業、行事曆同步、課表（可拍照匯入）、成績、記帳、日記、專注計時和整個衣櫥，全部免費，不限筆數。AI 每天 %d 次。" % FREE_DAILY,
-     "The AI secretary, notes, reminders, schoolwork, calendar sync, timetable (photo import too), grades, spending, diary, focus timer and the whole wardrobe. All free, with no limit on entries. AI answers up to %d times a day." % FREE_DAILY),
+     "Novi 2.0 起：AI 秘書、記事、提醒、課業、行事曆同步、課表（可拍照匯入）、成績、記帳、日記、專注計時和整個衣櫥，全部免費，不限筆數。AI 每天 %d 次。" % FREE_DAILY,
+     "From Novi 2.0: the AI secretary, notes, reminders, schoolwork, calendar sync, timetable (photo import too), grades, spending, diary, focus timer and the whole wardrobe. All free, with no limit on entries. AI answers up to %d times a day." % FREE_DAILY),
     ("pro", "Novi Pro", "Novi Pro",
      "%s／月或 %s／年。一樣的 Novi，AI 每天 %d 次，排計畫用更強的模型。" % (PRO_MONTH, PRO_YEAR, PRO_DAILY),
      "%s a month or %s a year. The same Novi, with %d AI answers a day and a stronger model for planning." % (PRO_MONTH, PRO_YEAR, PRO_DAILY)),
@@ -520,7 +520,7 @@ document.documentElement.dataset.lang = l; document.documentElement.lang = l ===
   <section class="pricing" id="pricing" aria-labelledby="price-h">
     <div class="wrap">
       <h2 id="price-h">{both("免費開始。", "Free to start.")}</h2>
-      {both("Novi 免費下載，會先幫你排好時間的 AI 秘書也免費，每天 %d 次。Novi Pro 每天 %d 次，排計畫用更強的模型。各地價格以 App Store 顯示為準。" % (FREE_DAILY, PRO_DAILY), "Novi is free to download, and so is the AI secretary, the part that plans ahead for you, %d times a day. Novi Pro gives you %d a day and plans with a stronger model. The App Store shows the price for your region." % (FREE_DAILY, PRO_DAILY), "p", "sub")}
+      {both("Novi 免費下載。Novi 2.0 起，會先幫你排好時間的 AI 秘書也免費，每天 %d 次；2.0 以前的版本，AI 秘書屬於 Novi Pro。Novi Pro 每天 %d 次，排計畫用更強的模型。各地價格以 App Store 顯示為準。" % (FREE_DAILY, PRO_DAILY), "Novi is free to download. From Novi 2.0, so is the AI secretary, the part that plans ahead for you, %d times a day; before 2.0, the AI secretary comes with Novi Pro. Novi Pro gives you %d a day and plans with a stronger model. The App Store shows the price for your region." % (FREE_DAILY, PRO_DAILY), "p", "sub")}
       <dl class="plans">
 {plans}
       </dl>
@@ -557,7 +557,7 @@ document.documentElement.dataset.lang = l; document.documentElement.lang = l ===
 
 <footer class="foot">
   <div class="wrap">
-    <p>© 2026 Jerry Tai · {both("App 語言：", "App languages: ")}繁體中文 · 简体中文 · English · 日本語 · 한국어</p>
+    <p>© 2026 Jerry Tai · {both("App 語言：", "App languages: ")}繁體中文 · 简体中文 · English · 日本語 · 한국어<br>{both("Apple 與 Apple 標誌是 Apple Inc. 在美國及其他國家和地區註冊的商標。App Store 是 Apple Inc. 的服務標誌。", "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.")}</p>
     <nav aria-label="Footer">
       <a href="privacy.html">{both("隱私權政策", "Privacy Policy")}</a>
       <a href="terms.html">{both("使用條款", "Terms of Use")}</a>
