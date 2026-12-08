@@ -12,7 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE_URL = "https://apps.apple.com/app/id6829156001"
 EMAIL = "jerrytai8888@gmail.com"
 # 2.0 (戴董 12/7): everyone gets the AI secretary free; Novi Pro buys more AI use, not another tier.
-# Still open, so not on the page: the daily numbers, Novi Plus, the early-bird gift, any trial.
+# Daily AI answers match the server (novi-api FREE_DAILY 30, PRO_DAILY 200); Pro's planning runs on the stronger model.
+# Still open, so not on the page: Novi Plus, the early-bird gift, any trial.
+FREE_DAILY, PRO_DAILY = 30, 200
 PRO_MONTH, PRO_YEAR = "US$4.99", "US$29.99"   # US App Store, checked 12/7
 
 # Kept in step with META in site.js.
@@ -110,6 +112,17 @@ def act(cls, label, added):
 
 
 two = lambda a, b: '<i>%s</i><i class="ghost">%s</i>' % (both(*a), both(*b))
+st = lambda cls, zh, en: '<em class="st %s">%s</em>' % (cls, both(zh, en))
+stamp = lambda at, zh, en: '              <li class="stamp rev" data-at="%s"><div>%s</div></li>' % (at, both(zh, en))
+# Next week at a glance: work stays grey, the four study sessions Novi fitted around it are blue.
+WEEK_STRIP = [("一", "M", 1, 1), ("二", "T", 1, 1), ("三", "W", 1, 0), ("四", "T", 1, 1), ("五", "F", 1, 0), ("六", "S", 0, 1), ("日", "S", 0, 0)]
+strip = '<p class="wk" aria-hidden="true">%s<em class="k"><b class="w"></b>%s<b class="s"></b>%s</em></p>' % ("".join(
+    '<span>%s<b class="%s"></b><b class="%s"></b></span>' % (both(z, e, "i"), "w" if work else "x", "s" if study else "x")
+    for z, e, work, study in WEEK_STRIP), both("上班", "Work"), both("讀書", "Study"))
+AGENDA = [("9–17", "9–5", "上班", "Work", ""), ("19:00", "7 PM", "複習生物", "Bio review", "exam"), ("週三 10:00", "Wed 10 AM", "生物期中考", "Bio midterm", "exam key")]
+agenda = '<ul class="agenda">%s</ul>' % "".join(
+    '<li class="%s">%s<i></i>%s</li>' % (cls, both(tz, te, "time"), both(z, e)) for tz, te, z, e, cls in AGENDA)
+
 thread = "\n".join([
     '              <li class="me">%s</li>' % both("咖啡 150", "Coffee $5.50"),
     '              <li class="card done"><div class="row"><span class="tile expense">%s</span><p>%s%s</p>%s</div></li>'
@@ -120,24 +133,34 @@ thread = "\n".join([
     '              <li class="novi rev" data-at="reply"><div>%s</div></li>'
     % both("兩件都記好了。看牙醫跟團隊會議撞到，我建議把會議移開。期中考的複習也幫你排好了。",
            "Saved both. The dentist clashes with Team sync, so I'd move that. I also planned review for your midterm."),
-    '              <li class="card rev" data-at="reply"><div>\n                %s\n                %s\n                %s\n                %s\n                %s\n              </div></li>' % (
+    '              <li class="card plan rev" data-at="reply"><div>\n                %s\n                %s\n                %s\n                %s\n                %s\n                %s\n              </div></li>' % (
+        '<p class="plan-h">%s%s%s</p>' % (icon("i-spark"), both("Novi 的安排", "Novi&rsquo;s plan", "b"), both("4 項", "4 changes")),
         row(1, "event", "i-event", "週四 15:00", "Thu 3:00 PM", "看牙醫", "Dentist", OK("已存", "Saved")),
-        row(2, "todo", "i-move", "週四 16:30", "Thu 4:30 PM", "團隊會議，從 15:00 移過來", "Team sync, moved from 3:00"),
-        row(3, "exam", "i-exam", "週一 19:00–20:00", "Mon 7:00–8:00 PM", "複習生物期中考", "Review for Bio midterm"),
-        row(4, "exam", "i-exam", "週二 19:30–20:30", "Tue 7:30–8:30 PM", "複習生物期中考", "Review for Bio midterm"),
+        row(2, "todo", "i-move", "週四 16:30", "Thu 4:30 PM", "團隊會議 · 原本 15:00", "Team sync · was 3:00", st("moved", "已移", "Moved")),
+        row(3, "exam", "i-exam", "週一 19:00–20:00", "Mon 7:00–8:00 PM", "複習生物期中考", "Review for Bio midterm", st("new", "新增", "New")),
+        row(4, "exam", "i-exam", "週二 19:30–20:30", "Tue 7:30–8:30 PM", "複習生物期中考", "Review for Bio midterm", st("new", "新增", "New")),
         act("a1", both("排進行程", "Add to plans"), ("已排進行程", "Added to your plans"))),
-    '              <li class="card rev" data-at="d1"><div class="brief"><p class="kind">%s%s</p>%s</div></li>' % (
-        icon("i-sun"), both("晨間簡報 · 週一", "Morning brief · Monday"),
-        both("9 點到 5 點上班，晚上 7 點複習生物。期中考在週三上午 10 點。", "Work 9–5. Bio review at 7 PM. Your midterm is on Wednesday at 10.", "p")),
-    '              <li class="card rev" data-at="d3"><div>%s%s</div></li>' % (
+    stamp("d1", "週一 07:30", "Monday 7:30 AM"),
+    '              <li class="card rev" data-at="d1"><div class="brief"><p class="brief-h"><span class="sunb">%s</span>%s%s</p>%s</div></li>' % (
+        icon("i-sun"), both("晨間簡報", "Morning brief", "b"), both("今天 3 件", "3 today", "span", "n"), agenda),
+    stamp("d3", "週一 21:15", "Monday 9:15 PM"),
+    '              <li class="card rev" data-at="d3"><div>%s%s%s</div></li>' % (
         both("今晚的生物複習沒做到，要改到週二 20:45 嗎？", "Bio review didn't happen tonight. Move it to Tuesday at 8:45 PM?", "p", "say"),
+        '<div class="row"><span class="tile exam">%s</span><p>%s%s</p></div>' % (
+            icon("i-exam"), both("複習生物", "Bio review", "b"),
+            both("<s>週一 19:00</s> → 週二 20:45", "<s>Mon 7:00 PM</s> → Tue 8:45 PM")),
         act("two a3", two(("改時間", "Move it"), ("略過", "Skip")), ("已改到週二 20:45", "Moved to Tue 8:45 PM"))),
-    '              <li class="card rev" data-at="d4"><div>%s%s</div></li>' % (
+    stamp("d4", "週五 21:00", "Friday 9:00 PM"),
+    '              <li class="card rev" data-at="d4"><div>%s%s%s</div></li>' % (
         both("論文今晚截止，交了嗎？", "Your essay is due tonight. Is it in?", "p", "say"),
+        '<div class="row"><span class="tile homework">%s</span><p>%s%s</p></div>' % (
+            icon("i-homework"), both("英文論文", "English essay", "b"), both("今晚 23:59 截止", "Due tonight, 11:59 PM")),
         act("two a4", two(("交了", "Done"), ("還沒", "Not yet")), ("已標為完成", "Marked as done"))),
-    '              <li class="card rev" data-at="d5"><div>%s%s</div></li>' % (
+    stamp("d5", "週日 20:00", "Sunday 8:00 PM"),
+    '              <li class="card rev" data-at="d5"><div>%s%s%s</div></li>' % (
         both("下週排好了：在上班時間外排了 4 段讀書。這週 14 件事完成了 12 件。",
              "Next week is planned: 4 study sessions around work. You finished 12 of 14 things this week.", "p", "say"),
+        strip,
         act("a5", both("排進行程", "Add to plans"), ("下週排好了", "Next week is set"))),
 ])
 
@@ -291,11 +314,11 @@ zh_faq, en_faq = faq(FAQ_ZH), faq(FAQ_EN)
 # ---------- plans: the 2.0 app's own table (Pro.swift, PlanTable) ----------
 PLANS = [
     ("", "免費", "Free",
-     "AI 秘書、記事、提醒、課業、行事曆同步、課表（可拍照匯入）、成績、記帳、日記、專注計時和整個衣櫥，全部免費，不限筆數。AI 每天有使用次數。",
-     "The AI secretary, notes, reminders, schoolwork, calendar sync, timetable (photo import too), grades, spending, diary, focus timer and the whole wardrobe. All free, with no limit on entries. AI use has a daily limit."),
+     "AI 秘書、記事、提醒、課業、行事曆同步、課表（可拍照匯入）、成績、記帳、日記、專注計時和整個衣櫥，全部免費，不限筆數。AI 每天 %d 次。" % FREE_DAILY,
+     "The AI secretary, notes, reminders, schoolwork, calendar sync, timetable (photo import too), grades, spending, diary, focus timer and the whole wardrobe. All free, with no limit on entries. AI answers up to %d times a day." % FREE_DAILY),
     ("pro", "Novi Pro", "Novi Pro",
-     "%s／月或 %s／年。一樣的 Novi，每天可以用更多 AI。" % (PRO_MONTH, PRO_YEAR),
-     "%s a month or %s a year. The same Novi, with more AI use every day." % (PRO_MONTH, PRO_YEAR)),
+     "%s／月或 %s／年。一樣的 Novi，AI 每天 %d 次，排計畫用更強的模型。" % (PRO_MONTH, PRO_YEAR, PRO_DAILY),
+     "%s a month or %s a year. The same Novi, with %d AI answers a day and a stronger model for planning." % (PRO_MONTH, PRO_YEAR, PRO_DAILY)),
 ]
 plans = "\n".join('        <div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="%s"' % c if c else "", both(tz, te), both(dz, de))
                   for c, tz, te, dz, de in PLANS)
@@ -329,6 +352,8 @@ SPRITE = """<svg width="0" height="0" class="sprite" aria-hidden="true" focusabl
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.6 7.5 7.5-4.6.9-6.8 3.2-7.5 7.5-.7-4.3-2.9-6.6-7.5-7.5 4.6-.9 6.8-3.2 7.5-7.5Z"/><path d="M19 3v3M17.5 4.5h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
 </svg>"""
 
 # Built here, not inside the f-string: Python 3.9 allows no backslashes in its braces.
@@ -429,11 +454,11 @@ document.documentElement.dataset.lang = l; document.documentElement.lang = l ===
             <div class="banners">
 {banners}
             </div>
-            <div class="chat-head"><img src="{HEAD}" width="76" height="76" alt=""><p><b>Novi</b>{both("AI 秘書", "AI secretary")}</p></div>
+            <div class="chat-head"><span class="av"><img src="{HEAD}" width="76" height="76" alt=""></span><p><b>Novi</b>{both("AI 秘書", "AI secretary")}</p></div>
             <ol class="thread">
 {thread}
             </ol>
-            <div class="compose"><span class="typed" data-typed></span>{both("跟 Novi 說一件事…", "Tell Novi something…", "span", "ph")}<span class="mic">{icon("i-mic")}</span><span class="go">{icon("i-send")}</span></div>
+            <div class="compose"><span class="plus">{icon("i-plus")}</span><span class="typed" data-typed></span>{both("跟 Novi 說一件事…", "Tell Novi something…", "span", "ph")}<span class="mic">{icon("i-mic")}</span><span class="go">{icon("i-send")}</span></div>
           </div>
         </div>
       </div>
@@ -495,7 +520,7 @@ document.documentElement.dataset.lang = l; document.documentElement.lang = l ===
   <section class="pricing" id="pricing" aria-labelledby="price-h">
     <div class="wrap">
       <h2 id="price-h">{both("免費開始。", "Free to start.")}</h2>
-      {both("Novi 免費下載，會先幫你排好時間的 AI 秘書也免費。Novi Pro 讓你每天用更多 AI。各地價格以 App Store 顯示為準。", "Novi is free to download, and so is the AI secretary, the part that plans ahead for you. Novi Pro gives you more AI use every day. The App Store shows the price for your region.", "p", "sub")}
+      {both("Novi 免費下載，會先幫你排好時間的 AI 秘書也免費，每天 %d 次。Novi Pro 每天 %d 次，排計畫用更強的模型。各地價格以 App Store 顯示為準。" % (FREE_DAILY, PRO_DAILY), "Novi is free to download, and so is the AI secretary, the part that plans ahead for you, %d times a day. Novi Pro gives you %d a day and plans with a stronger model. The App Store shows the price for your region." % (FREE_DAILY, PRO_DAILY), "p", "sub")}
       <dl class="plans">
 {plans}
       </dl>
