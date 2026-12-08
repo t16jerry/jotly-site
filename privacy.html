@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novi：隱私權政策 / Privacy Policy</title>
-<meta name="description" content="Novi 的隱私權政策：記錄存在你的手機，雲端 AI 要你同意才會開啟。Privacy Policy for Novi: records stay on your phone; Cloud AI is on only if you agree.">
+<meta name="description" content="Novi 的隱私權政策：記錄存在你的 iPhone，AI 秘書要你同意才會開啟。Privacy Policy for Novi: your records stay on your iPhone; the AI secretary is on only if you agree.">
 <link rel="canonical" href="https://heynovi.app/privacy.html">
 <meta name="theme-color" content="#060A13">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="stylesheet" href="style.css">
+<style>
+  .consent { margin: 16px 0; padding: 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .consent ul, .summary { padding-left: 1.2em; }
+  .summary li { margin: 10px 0; }
+</style>
 </head>
 <body>
 <header>
@@ -19,140 +24,276 @@
 <main>
 <section id="zh">
   <h1>隱私權政策</h1>
-  <p class="meta">生效日期：2026 年 12 月 8 日</p>
+  <p class="meta">生效日期：2026 年 12 月 11 日・本文說明 Novi 2.0 起的版本，更早的版本見文末「2.0 以前的版本」</p>
 
-  <p>「Novi」（以下稱本 App）是一款以離線為主的個人記事工具。我們的原則很簡單：<strong>你的記錄只存在你的手機上，我們不會收集。</strong>例外只有兩個，都要你自己同意才會開啟：「雲端 AI」和「AI 秘書」（Novi Pro 訂閱的功能）。下面會寫清楚傳了什麼、傳給誰、保存多久。</p>
+  <p>Novi 是幫你安排時間的 AI 秘書。沒有帳號、沒有廣告、沒有追蹤工具，你的記錄存在你的 iPhone。開啟 AI 秘書後，同意畫面列出的內容會經 Novi 的伺服器交給 Anthropic 的 Claude 處理；伺服器不保存這些內容，Anthropic 不拿來訓練模型。為了運作而保存的少量紀錄，列在「伺服器保存的紀錄」。</p>
 
-  <h2>我們收集什麼資料</h2>
-  <p><strong>開發者不保存你的記錄。</strong>本 App 沒有帳號、沒有分析工具、沒有廣告，也沒有任何第三方 SDK。你輸入的作業、考試、行程、待辦、記帳與聊天訊息，全部只儲存在你裝置本機的資料庫中。只有在你開啟「雲端 AI」或「AI 秘書」時，才會有資料經過我們的伺服器（見下方兩節）。</p>
+  <h2>一分鐘摘要</h2>
+  <ul class="summary">
+    <li><strong>記錄存在手機。</strong>作業、考試、行程、待辦、課表、記帳、日記和聊天都存在這支 iPhone，開發者拿不到。</li>
+    <li><strong>AI 秘書要你同意才開啟。</strong>第一次使用 Novi，或從舊版更新到 2.0 時，App 會問你一次；按「先不要」就維持關閉。開啟後送出的內容，就是同意畫面列出的那些。</li>
+    <li><strong>不賣資料。</strong>Novi 不賣你的資料，也不拿來做廣告或分析。AI 秘書的費用由開發者和 Novi Pro 訂閱支付。</li>
+    <li><strong>隨時可以關閉。</strong>在「我的 → 一般設定 → 方案與 AI → AI」關閉 AI 秘書後，App 就不再送出內容。</li>
+    <li><strong>少數連線與 AI 開關無關。</strong>查天氣、查匯率和檢查更新，只送出查詢需要的資料，不含你的記錄，見各節說明。</li>
+  </ul>
 
-  <h2>資料儲存在哪裡</h2>
-  <p>所有資料儲存在你的 iPhone 上，由 iOS 的沙盒保護。如果你有開啟 iCloud 裝置備份，這些資料會跟著 iOS 備份一起備份到你自己的 iCloud 帳號；我們無法存取該備份。</p>
-  <p>允許 Novi 使用行事曆後，Novi 會在你預設的行事曆帳號裡建立一個「Novi」行事曆，把 Novi 的行程寫進去。那個帳號是 iCloud 時，這些行程（名稱和時間）會由 Apple 同步到你的 iCloud 和你的其他裝置；我們無法存取。</p>
+  <h2>存在手機上的資料</h2>
+  <p>你在 Novi 輸入的作業、考試、行程、待辦、課表、成績、記帳、日記和聊天訊息，存在這支 iPhone 的 App 資料庫，受 iOS 沙盒保護。Novi 的資料庫不經 iCloud 同步。聊天傳的照片只在手機上保留縮圖；日記的照片在存入前會移除拍攝資訊。開啟 iCloud 裝置備份時，這些資料會隨 iOS 備份存到你自己的 iCloud，我們無法存取。</p>
+  <p>備份檔（可設定密碼加密）和「記錯了」紀錄也存在手機上，只有你自己用分享功能傳出時才會離開手機。秘書記得的事只存在這支手機，不包含在備份檔裡。</p>
+  <p>在 App 內可以逐筆刪除資料。刪除 App 時，手機上的資料會一併刪除。</p>
 
-  <h2>通知</h2>
-  <p>本 App 使用 iOS 的「本機通知」提醒作業截止、考試與行程。提醒是在你的裝置上排程的，不會經過任何伺服器。你可以隨時在 iOS 設定中關閉通知。開啟雲端 AI 後，鎖定畫面的倒數卡片可能由我們的伺服器透過 Apple 的推播開始和結束，見「雲端 AI」一節。</p>
+  <h2>AI 秘書</h2>
+  <p>AI 秘書看得懂你隨口說的話，會看你的行程安排時間、提醒撞期、在簡報中提供建議，也能排出遊攻略。它預設關閉。第一次使用 Novi，或從舊版更新到 2.0 時，App 會顯示下面的說明：按「同意並開始」才會開啟，按「先不要」就維持關閉。之後可以在「我的 → 一般設定 → 方案與 AI → AI」隨時開關，從這裡開啟時會再顯示同一段說明。購買 Novi Pro 不等於同意，不會自動開啟 AI 秘書。</p>
+  <p>同意畫面的說明如下，與 App 內的文字相同：</p>
+  <div class="consent" id="consent-zh">
+    <p>使用 AI 秘書時，以下內容會傳到 Novi 的伺服器，再交給 Anthropic 的 Claude 處理：</p>
+    <ul>
+      <li>你輸入的句子、照片裡讀到的文字和最近幾句對話</li>
+      <li>未完成的作業、考試、行程和待辦（名稱和時間）</li>
+      <li>今天和明天的課表</li>
+      <li>Apple 行事曆的活動（名稱和時間，只在「行程」顯示行事曆時）</li>
+      <li>目標進度、各科成績和這週的讀書時間</li>
+      <li>排出遊攻略時填的地點、日期、交通方式和偏好</li>
+      <li>你設定的稱呼和語氣</li>
+      <li>秘書記得的事</li>
+    </ul>
+    <p>這些內容用於聊天、安排計畫，以及在簡報中提供建議。秘書記得的事只存在這支手機，可隨時刪除。</p>
+    <p>Novi 不會儲存上面這些內容，Anthropic 也不會用於訓練模型。鎖定畫面的倒數只把類別和時間（不含名稱）存在伺服器，用來準時顯示；倒數結束或關閉 AI 秘書時刪除。</p>
+  </div>
+  <h3>補充說明</h3>
+  <ul>
+    <li><strong>什麼時候送出：</strong>只有在 AI 秘書開啟時：你在聊天送出一句話、請秘書排計畫或修改行程、開啟有秘書建議的簡報、秘書準備主動提醒（例如安排讀書時間、提醒撞期），或你在出遊攻略按「開始排」。</li>
+    <li><strong>課表：</strong>課表包含課名、時間和教室。你在聊天要求修改課表時，會送出整份每週課表和學期日期，讓 AI 找到要改的那一堂。</li>
+    <li><strong>出遊攻略：</strong>除了你填寫的地點、日期、交通方式和偏好，也會送出那幾天已排好的行程、課程名稱和秘書記得的事，讓攻略避開忙碌的時段。</li>
+    <li><strong>照片：</strong>照片裡的文字由 Apple 的 Vision 在手機上讀取，送出的只有讀到的文字，不會傳送照片本身。</li>
+    <li><strong>網路搜尋：</strong>目前不使用網路搜尋。之後若要開啟，會先更新本政策，並在 App 內再次詢問你。</li>
+    <li><strong>每日次數：</strong>AI 秘書每天有次數上限，依方案不同，「我的 → 一般設定 → 方案與 AI → AI」會顯示今天還剩幾次。次數是上限，不是保證：全站當天的額度用完、伺服器忙碌或無法連線時，AI 秘書會暫停，改由手機上的功能處理（見「手機內建 AI」）。</li>
+    <li><strong>方案確認：</strong>免費方案和 Novi Pro 送出的內容相同。差別只有：Novi Pro 的請求會附上 Apple 簽署的訂閱證明；早鳥用戶和 2.0 以前買過 Novi Plus 的人，會附上 Apple 簽署的首次下載證明或購買證明，讓伺服器確認方案。Novi Pro 每天可用的次數較多，部分請求使用較強的模型。</li>
+    <li><strong>App Attest：</strong>每個請求都附上 Apple App Attest 的簽章，證明請求來自真正的 Novi。伺服器保存的相關紀錄見「伺服器保存的紀錄」。</li>
+    <li><strong>秘書記得的事：</strong>秘書會記住你在聊天中提到、之後用得到的事，存在這支手機，在秘書回話或排計畫時一併送出。AI 秘書開啟時，可以到「我的 → 一般設定 → 方案與 AI → AI → 秘書記得的事」向左滑逐則刪除，或按「全部清除」。刪除 App 時也會一併刪除。</li>
+    <li><strong>Anthropic 的處理：</strong>Anthropic 依其商業條款處理這些請求，不會拿來訓練模型。一般在 30 天內刪除；被 Anthropic 的安全系統判定可能違反其使用政策的內容，可能保留最多 2 年。</li>
+    <li><strong>關閉之後：</strong>關閉 AI 秘書後，App 不再送出內容，並會通知伺服器刪除鎖定畫面倒數的紀錄。</li>
+  </ul>
 
-  <h2>網路連線</h2>
-  <p>「新聞」頁和附有新聞頭條的自訂簡報，會連線到新聞媒體的公開 RSS（ETtoday、中央社、經濟日報、科技新報等）讀取標題；簡報的頭條可能由 iOS 在背景先抓好。點開文章時由 app 內的 Safari 瀏覽該媒體網站。這些連線由你的裝置直接發出，本 App 不會在中間經手，也不會傳送你的任何記錄。</p>
-  <p>備份檔和「記錯了」紀錄都存在手機上，只有你自己用分享功能傳出去時才會離開手機。</p>
-  <p>為了提醒你更新，App 會不定時連到 Apple 的 iTunes 查詢服務（itunes.apple.com），查 App Store 上 Novi 的最新版本。這個請求只帶 Novi 的 App 識別碼和你所在的國家或地區，不含你的任何記錄。</p>
-
-  <h2>語音輸入</h2>
-  <p>第一次按聊天輸入列的麥克風時，iOS 會詢問麥克風和語音辨識的權限。手機支援時，語音在手機上辨識；不支援時，由 Apple 的語音辨識服務處理。辨識出的文字只會填進輸入框，你按送出之前不會傳到任何地方。</p>
+  <h2>鎖定畫面的倒數</h2>
+  <p>AI 秘書開啟時，為了在 Novi 沒有打開的情況下也能準時開始和結束鎖定畫面的倒數，App 會把接下來的倒數傳到伺服器保存：每一則的代號、類別（作業、考試、行程或待辦）和時間，加上 Apple 推播用的代碼、App 的語言，以及「接下來」「時間到了」兩個固定字樣。<strong>不會傳送名稱</strong>，名稱由手機上的倒數自行讀取。每一則倒數的時間過後就從伺服器移除；全部過完約 9 小時後，整筆紀錄刪除。關閉 AI 秘書後，App 會通知伺服器刪除。在設定中關閉「鎖定畫面倒數」後，就不再送出倒數項目。</p>
 
   <h2>手機內建 AI</h2>
-  <p>在支援 Apple Intelligence 的 iPhone 上，Novi 會用 Apple 內建在手機裡的語言模型理解比較難的句子、陪你聊天，聊天時也會參考你接下來幾天的行程。這些處理全部在你的手機上完成，句子和行程不會離開手機。你可以在「一般設定 → AI」關閉。如果你另外開啟了雲端 AI，句子和聊天會先交給雲端處理（見下一節）；雲端關閉或當天次數用完時，才由手機內建的模型處理，這部分仍然全部在手機上完成。</p>
+  <p>在 iOS 26 以上、支援 Apple Intelligence 且支援 App 語言的 iPhone 上，AI 秘書關閉、當天次數用完或伺服器沒有回應時，Novi 會用 Apple 內建在手機裡的語言模型理解句子和簡單聊天。這部分全部在手機上處理，不會傳到 Novi 的伺服器，而且手機上的模型拿不到你的行程計畫。點聊天輸入框旁的星形按鈕，可以關閉 AI 理解，改用例句格式記事。</p>
 
-  <h2>雲端 AI（預設關閉，第一次使用時詢問）</h2>
-  <p>雲端 AI 讓 Novi 看懂說得不清楚的句子、在不確定時反問你，也能聊天。它預設關閉；第一次使用 Novi 時會問你一次，之後可以在「一般設定 → AI」隨時開關。沒有開啟時，Novi 不會把任何內容傳到雲端。</p>
-  <p>開啟後，你在聊天輸入的句子會先交給雲端判斷，雲端沒有回應時才由手機上的規則處理。送出的內容是：<strong>你剛輸入的那一句話</strong>、<strong>最近幾則對話</strong>（讓 Novi 接得上你回答的問題）、<strong>未完成事項的標題</strong>，以及你設定的稱呼和語氣。如果你有 Novi Plus（包括早鳥禮），還會一併送出<strong>接下來 7 天未完成的作業、考試、行程和待辦的標題與時間</strong>、沒有日期的待辦、今明兩天的課表和每日小目標的進度，讓 Novi 回答時看得到你的行程。這些內容透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷或回話。免費版每天 30 次，用完後當天就不再傳送，改由手機處理。</p>
-  <p><strong>照片：</strong>你在聊天傳照片（例如課表）時，照片裡的文字由 Apple 的 Vision 在手機上讀出來。開啟雲端 AI 時，送出的是讀出來的文字，不會傳送照片本身。</p>
-  <p>為了確認請求來自真正的 Novi，App 使用 Apple 的 App Attest。伺服器會保存這次安裝的公開金鑰和當天已用的次數，跟一個隨機產生、與你身分無關的安裝代碼放在一起，不含任何個人資料；這次安裝 90 天沒有使用，這些就自動刪除。Novi Plus 的使用者，App 會附上 Apple 簽署的購買證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，6 小時後自動刪除。Apple 通知某筆購買已退款或撤銷時，伺服器會以雜湊值記下那筆購買，之後不再接受。Novi 的伺服器不保存你傳送的內容，也不記錄在日誌中。Anthropic 依其商業條款處理這些請求，不會拿來訓練模型；一般在 30 天內刪除，但被 Anthropic 的安全系統判定可能違反其使用政策的內容，可能保留最多 2 年。</p>
-  <p><strong>鎖定畫面的倒數卡片：</strong>開啟雲端 AI 後，為了在 Novi 沒有打開時也能準時開始和結束鎖定畫面的倒數卡片，App 會把接下來幾張卡片的代號、類型（例如考試、行程）和時間，以及 Apple 推播用的代碼和 App 的語言，傳到我們的伺服器保存。<strong>不會傳送標題</strong>，標題由手機上的卡片自己讀取。伺服器在最後一張卡片的時間過後約 9 小時刪除這些資料；你關閉雲端 AI 後，App 會通知伺服器刪除。</p>
-
-  <h2>AI 秘書（雲端，訂閱才有，預設關閉）</h2>
-  <p>AI 秘書是 Novi Pro 訂閱方案的功能，預設關閉，要另外同意才會開啟：訂閱後 App 會先問你一次，你也可以之後在「一般設定 → AI」打開。付款本身不算同意。同意說明後，除了上面雲端 AI 會傳送的內容，Novi 還會把<strong>接下來 14 天的作業、考試、行程、待辦標題與時間</strong>、今明兩天的課表、<strong>各科目前的成績與目標</strong>、這週已完成的讀書時間，以及秘書記得的事，透過 Novi 架在 Cloudflare 上的伺服器，交給 Anthropic 的 Claude 判斷、回話、排計畫或寫自訂簡報的建議。秘書主動提醒你排讀書時間或處理撞期時，App 會把那張提醒卡的內容（相關事項的標題和時間）送到伺服器，寫成 Novi 說的話。</p>
-  <p>為了確認訂閱有效，App 會附上 Apple 簽署的訂閱證明；伺服器檢查後不保存證明本身，只用它的雜湊值記下「已確認」，1 小時後自動刪除。同一個訂閱每天最多在 5 個安裝使用（重裝 App 算一個新的安裝）；為了檢查這點，伺服器以雜湊值記下訂閱和安裝代碼，兩天後自動刪除。App Attest 的處理和上面雲端 AI 相同。</p>
-  <p>AI 秘書可以記住你在聊天中提到、之後還用得到的事（例如「數學是最弱的科目」，或你說「記住：…」的內容），最多 30 則。這些記憶只存在你的手機裡，聊天和寫簡報時才一起送出；在「設定 → 秘書記得的事」可以逐則刪除或全部清除。</p>
-  <p>Novi 的伺服器不保存這些內容，也不記錄在日誌中；每天的次數和雲端 AI 一樣記在這次安裝的紀錄裡，90 天沒有使用就自動刪除。Anthropic 的處理方式和保存期限同上一節。你隨時可以關掉 AI 秘書或取消訂閱，之後就不會再傳送。</p>
-
-  <h2>資料在哪裡處理</h2>
-  <p>Novi 的伺服器在 Cloudflare 上執行，Anthropic 是美國公司。開啟雲端 AI 或 AI 秘書後送出的內容，可能在你所在的國家或地區以外處理，包括美國。Cloudflare 會看到連線的 IP 位址；Novi 只用它限制同一來源在短時間內的請求次數，不另外保存。</p>
+  <h2>語音輸入</h2>
+  <p>第一次按聊天輸入列的麥克風時，iOS 會詢問麥克風和語音辨識的權限。手機支援時，語音在手機上辨識（可能需要先向 Apple 下載語音模型）；不支援時，由 Apple 的語音辨識服務處理。辨識出的文字只會填入輸入框，你按送出之前不會傳到任何地方。</p>
 
   <h2>天氣與位置</h2>
-  <p>你在「自訂簡報」打開天氣，或在聊天問天氣（例如「明天會下雨嗎」）時，App 會要求定位，並把四捨五入到約 1 公里的座標傳給 Apple 的 WeatherKit 查預報，再交給 Apple 的地理編碼服務查出所在城市的名稱。這些請求不含姓名、帳號或你的記錄。App 只在手機上保留預報和地名，不保存座標。沒有用到天氣，就不會有這些連線。</p>
+  <p>你在自訂簡報開啟天氣，或在聊天問天氣（例如「明天會下雨嗎」）時，App 會要求定位，把四捨五入到約 1 公里的座標傳給 Apple 的 WeatherKit 查預報，再交給 Apple 的地理編碼服務查出城市名稱。簡報開啟天氣時，App 會在開啟或背景更新時重新查詢。這些請求不含姓名、帳號或你的記錄。App 只在手機上保留預報和城市名稱，不保存座標。沒有用到天氣，就不會有這些連線。</p>
+
+  <h2>行事曆</h2>
+  <p>允許 Novi 使用行事曆後，「行程」頁可以顯示你的 Apple 行事曆活動，Novi 也會在你預設的行事曆帳號裡建立「Novi」行事曆，寫入 Novi 行程的名稱、時間和備註。那個帳號是 iCloud 時，這些內容會由 Apple 同步到你的 iCloud 和其他裝置，我們無法存取。關閉「將 Novi 的行程寫入行事曆」時，「Novi」行事曆會一併刪除。AI 秘書開啟、且「行程」顯示行事曆時，活動的名稱和時間會隨請求送出，如同意畫面所列。</p>
+
+  <h2>匯率</h2>
+  <p>你在設定更改記帳幣別、且已有金額或預算時，App 會連到 ExchangeRate-API 的匯率服務（open.er-api.com）查詢匯率。請求只帶貨幣代碼，不含你的記錄；對方會看到連線的 IP 位址。</p>
+
+  <h2>更新檢查</h2>
+  <p>為了提醒你更新，App 最多每 12 小時連到 Apple 的 iTunes 查詢服務（itunes.apple.com）一次，查 App Store 上 Novi 的最新版本。請求只帶 Novi 的 App 識別碼和你所在的國家或地區，不含你的記錄。</p>
+
+  <h2>通知、鬧鐘與日記</h2>
+  <p>提醒使用 iOS 的本機通知，在手機上排程，不經過任何伺服器。設成「像鬧鐘一樣響」的事項，由 iOS 的鬧鐘功能在手機上響鈴。日記可以用 Face ID 上鎖，驗證只在手機上進行，Novi 拿不到你的臉部資料。</p>
 
   <h2>購買</h2>
-  <p>Novi Plus 和 Novi Pro 透過 Apple 的 App Store 購買，付款由 Apple 處理，我們拿不到你的付款資料。</p>
+  <p>Novi Pro 和「請 Novi 喝杯咖啡」都透過 Apple 的 App Store 購買，付款由 Apple 處理，我們拿不到你的付款資料。App 附在 AI 請求上的 Apple 交易證明，見「AI 秘書」的「方案確認」。</p>
 
-  <h2>本網站</h2>
-  <p>heynovi.app 由 GitHub Pages 託管。本網站不使用 cookie、分析或追蹤工具，也沒有嵌入第三方內容。你選的網站語言存在瀏覽器的 localStorage，只留在你的裝置上。首頁的打字示範在你的瀏覽器裡執行，不會送出你打的字。GitHub 會為了安全記錄造訪者的 IP 位址，詳見 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub 的說明</a>。</p>
+  <h2>伺服器保存的紀錄</h2>
+  <p>Novi 的伺服器在 Cloudflare 上執行。它不保存你傳送的內容，只保存下面這些運作需要的紀錄：</p>
+  <ul>
+    <li><strong>安裝的驗證紀錄：</strong>App Attest 的公開金鑰和計數器、當天已用的次數，存放在一個由 App 隨機產生、與你身分無關的安裝代碼下。這次安裝 90 天沒有使用，就自動刪除。驗證用的一次性挑戰碼 5 分鐘內有效。</li>
+    <li><strong>Novi Pro 確認：</strong>訂閱證明的雜湊值，以及原始購買的雜湊值；不保存證明本身。1 小時後刪除。</li>
+    <li><strong>訂閱的安裝數：</strong>同一個訂閱每天最多在 5 個安裝使用（重裝 App 算新的安裝）。為了檢查這點，伺服器以雜湊值記下訂閱和安裝代碼，2 天後刪除。</li>
+    <li><strong>早鳥和 Novi Plus 確認：</strong>證明的雜湊值和「已確認」，6 小時後刪除。</li>
+    <li><strong>退款紀錄：</strong>Apple 通知某筆購買已退款或撤銷時，伺服器以雜湊值記下那筆購買和通知時間，之後不再接受；Apple 通知退款撤回時恢復。這筆紀錄沒有設定刪除期限。</li>
+    <li><strong>鎖定畫面的倒數：</strong>內容和刪除時間見「鎖定畫面的倒數」。</li>
+    <li><strong>請求次數限制：</strong>伺服器用連線的 IP 位址（驗證步驟）和安裝代碼（AI 請求）限制一分鐘內的請求次數，計數由 Cloudflare 處理。</li>
+    <li><strong>全站用量：</strong>當天 AI 的總花費，不含任何使用者資料，用來在額度用完時暫停服務。</li>
+    <li><strong>Cloudflare 的服務紀錄：</strong>連線經過 Cloudflare，Cloudflare 的服務紀錄可能包含你的 IP 位址，以及請求的網址和時間，Novi 用來排查錯誤。Novi 的程式不會把你傳送的內容寫進紀錄。</li>
+  </ul>
 
-  <h2>如何刪除資料</h2>
-  <p>在 App 內可以逐筆刪除。要刪除全部資料，直接從 iPhone 移除本 App 即可，手機上的資料會一併刪除。關閉雲端 AI 和 AI 秘書後就不再傳送；伺服器上這次安裝的紀錄 90 天沒有使用會自動刪除。</p>
+  <h2>資料在哪裡處理</h2>
+  <p>Novi 的伺服器在 Cloudflare 上執行，Anthropic 是美國公司。開啟 AI 秘書後送出的內容，可能在你所在的國家或地區以外處理，包括美國。</p>
+
+  <h2>權限一覽</h2>
+  <ul>
+    <li><strong>行事曆：</strong>在「行程」顯示你的活動，並寫入「Novi」行事曆。</li>
+    <li><strong>位置（使用 App 期間）：</strong>查詢天氣和城市名稱。</li>
+    <li><strong>麥克風、語音辨識：</strong>語音輸入。</li>
+    <li><strong>照片（只限新增）：</strong>把分享卡存到相簿。選照片時使用系統的選擇器，Novi 只拿到你選的那幾張。</li>
+    <li><strong>Face ID：</strong>解鎖日記。</li>
+    <li><strong>鬧鐘：</strong>讓你指定的事項像鬧鐘一樣響。</li>
+    <li><strong>通知：</strong>提醒和鎖定畫面的倒數。</li>
+  </ul>
+  <p>每一項都可以在 iPhone 的「設定 → Novi」關閉。</p>
 
   <h2>兒童隱私</h2>
-  <p>雲端 AI 和 AI 秘書只提供給 13 歲以上的使用者，兩者都預設關閉，要使用者自己同意才會開啟；AI 秘書另外需要訂閱。未滿 13 歲請不要開啟。未滿你所在地成年年齡的使用者，開啟雲端功能或購買前請先取得父母或監護人同意。我們不會刻意收集 13 歲以下兒童的個人資料；家長如果發現孩子開啟了雲端功能，可以在「一般設定 → AI」關閉，或來信由我們協助。</p>
+  <p>AI 秘書只提供給 13 歲以上的使用者，未滿 13 歲請不要開啟。未滿你所在地成年年齡的使用者，開啟 AI 秘書或購買前，請先取得父母或監護人同意。我們不會刻意收集 13 歲以下兒童的個人資料；家長發現孩子開啟了 AI 秘書，可以在「我的 → 一般設定 → 方案與 AI → AI」關閉，或來信由我們協助。</p>
 
   <h2>你的權利與負責人</h2>
   <p>本政策的負責人是 Novi 的開發者 Jerry Tai（加拿大卑詩省）。你可以來信詢問我們持有哪些與你有關的資料，或要求更正、刪除，我們會在 30 天內回覆。對處理方式有疑慮時，也可以向你所在地的個人資料主管機關申訴（例如加拿大隱私專員辦公室）。</p>
 
+  <h2>本網站</h2>
+  <p>heynovi.app 由 GitHub Pages 託管。本網站不使用 cookie、分析或追蹤工具，也沒有嵌入第三方內容。你選的網站語言存在瀏覽器的 localStorage，只留在你的裝置上。首頁的打字示範在你的瀏覽器裡執行，不會送出你打的字。GitHub 會為了安全記錄造訪者的 IP 位址，詳見 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub 的說明</a>。</p>
+
   <h2>政策變更</h2>
-  <p>若本政策有更新，會在本頁公告並更新生效日期。</p>
+  <p>本政策有更新時，會在本頁公告並更新生效日期。AI 秘書要送出的內容增加時，App 會先再次詢問你。</p>
 
   <h2>聯絡我們</h2>
   <p>有任何問題，請來信：<a href="mailto:jerrytai8888@gmail.com">jerrytai8888@gmail.com</a></p>
+
+  <h2>2.0 以前的版本</h2>
+  <p>Novi 2.0 以前的版本（例如 1.5）運作方式不同：</p>
+  <ul>
+    <li>「雲端 AI」和「AI 秘書」分開同意，預設都關閉。雲端 AI 送出你剛輸入的句子、最近幾則對話、未完成事項的標題，以及你設定的稱呼和語氣；有 Novi Plus（含早鳥禮）時，另外送出接下來 7 天的作業、考試、行程和待辦的標題與時間、沒有日期的待辦、今明兩天的課表和每日小目標的進度。開啟雲端 AI 後，鎖定畫面的倒數也會如上所述經伺服器開始和結束。</li>
+    <li>AI 秘書屬於 Novi Pro，需要訂閱並另外同意，取消訂閱後關閉。它另外送出接下來 14 天的事項、各科成績與目標、這週的讀書時間和秘書記得的事。</li>
+    <li>「新聞」頁和附有新聞頭條的自訂簡報，由手機直接連到新聞媒體的公開 RSS（例如中央社、經濟日報、BBC、CBC）讀取標題，點開文章時在 App 內的 Safari 瀏覽。</li>
+    <li>Novi Plus 可以在 App 內購買。伺服器的處理方式、保存期限和 Anthropic 的處理，與上文相同。</li>
+  </ul>
+
+  <p class="meta">更新紀錄：2026 年 12 月 11 日，配合 Novi 2.0 改寫（AI 秘書一個開關、出遊攻略、匯率、伺服器保存的紀錄）。2026 年 12 月 8 日，補充照片、行事曆、天氣和更新檢查。2026 年 12 月 7 日，配合伺服器更新。</p>
 </section>
 
 <hr>
 
 <section id="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: December 8, 2026</p>
+  <p class="meta">Effective date: December 11, 2026 · This policy covers Novi 2.0 and later; for earlier versions, see "Before Novi 2.0" at the end</p>
 
-  <p>Novi (the "App") is an offline-first personal note-taking tool. The principle is simple: <strong>your records stay on your phone, and we do not collect them.</strong> There are two exceptions, and each is on only if you agree to it: Cloud AI, and the AI secretary (a Novi Pro subscription feature). What they send, to whom, and for how long it is kept is set out below.</p>
+  <p>Novi is an AI secretary that plans your time. There are no accounts, no ads and no trackers, and your records stay on your iPhone. When you turn on the AI secretary, what the consent screen lists goes through Novi's server to Anthropic's Claude; the server does not keep it, and Anthropic does not use it to train models. The few records kept so the service works are listed under "What the server keeps".</p>
 
-  <h2>What we collect</h2>
-  <p><strong>We keep none of your records.</strong> The App has no accounts, no analytics, no ads and no third-party SDKs. The homework, exams, events, to-dos, spending and chat messages you enter are stored only in a database on your device. Data passes through our server only if you turn on Cloud AI or the AI secretary (see the two sections below).</p>
+  <h2>The one-minute version</h2>
+  <ul class="summary">
+    <li><strong>Your records stay on your phone.</strong> Homework, exams, plans, to-dos, timetable, spending, diary and chat are stored on this iPhone. The developer cannot see them.</li>
+    <li><strong>The AI secretary is on only if you agree.</strong> Novi asks once, the first time you use it or when you update to 2.0 from an earlier version. Tap "Not now" and it stays off. Once it is on, what is sent is what the consent screen lists.</li>
+    <li><strong>Your data is not for sale.</strong> Novi does not sell your data or use it for ads or analytics. The developer and Novi Pro subscriptions pay for the AI secretary.</li>
+    <li><strong>You can turn it off at any time,</strong> in Me → General settings → Plan &amp; AI → AI. Once it is off, the App sends nothing more.</li>
+    <li><strong>A few connections don't depend on the AI switch.</strong> Weather, exchange rates and the update check send only what the lookup needs, never your records. See each section below.</li>
+  </ul>
 
-  <h2>Where your data lives</h2>
-  <p>All data is kept on your iPhone, protected by the iOS app sandbox. If you have iCloud device backup turned on, this data is included in your own iOS backup; we have no access to that backup.</p>
-  <p>Once you let Novi use your calendar, it creates a "Novi" calendar in your default calendar account and writes Novi's plans there. If that account is iCloud, Apple syncs those plans (names and times) to your iCloud and your other devices; we have no access to them.</p>
+  <h2>What stays on your phone</h2>
+  <p>The homework, exams, plans, to-dos, timetable, grades, spending, diary and chat messages you enter in Novi are stored in the App's database on this iPhone, protected by the iOS app sandbox. Novi's database does not sync through iCloud. Photos sent in chat are kept only as thumbnails on the phone, and diary photos have their capture details removed before they are saved. If iCloud device backup is on, this data is included in your own iOS backup; we have no access to it.</p>
+  <p>Backup files (which you can protect with a password) and the "Novi got this wrong" log also stay on your phone. They leave it only when you share them yourself. What the secretary remembers is stored only on this iPhone and is not included in backup files.</p>
+  <p>Items can be deleted one by one inside the App. Removing the App deletes the data on your phone.</p>
 
-  <h2>Notifications</h2>
-  <p>The App uses iOS local notifications to remind you of due dates, exams and events. Reminders are scheduled on your device and never pass through a server. You can turn them off at any time in iOS Settings. With Cloud AI on, the countdown cards on your Lock Screen may be started and ended by our server through Apple's push service; see the Cloud AI section.</p>
+  <h2>AI secretary</h2>
+  <p>The AI secretary understands what you say the way you say it, plans your time around your schedule, warns you about clashes, adds advice to your briefs and plans trips. It is off by default. The first time you use Novi, or when you update to 2.0 from an earlier version, the App shows the text below: it turns on only if you tap "Agree and Start", and stays off if you tap "Not now". You can turn it on or off at any time in Me → General settings → Plan &amp; AI → AI, which shows the same text again before turning it on. Buying Novi Pro is not agreeing, and does not turn on the AI secretary.</p>
+  <p>This is the consent screen's text, as it appears in the App:</p>
+  <div class="consent" id="consent-en">
+    <p>When you use the AI secretary, the following is sent to Novi's server and passed to Anthropic's Claude:</p>
+    <ul>
+      <li>What you type, text read from your photos, and the last few lines of the conversation</li>
+      <li>Your unfinished homework, exams, plans and to-dos (names and times)</li>
+      <li>Today's and tomorrow's timetable</li>
+      <li>Apple Calendar events (names and times, only when Plans shows your calendar)</li>
+      <li>Goal progress, course grades and this week's study time</li>
+      <li>The place, dates, transport and preferences you enter for a trip plan</li>
+      <li>The name and tone you set for Novi</li>
+      <li>What the secretary remembers</li>
+    </ul>
+    <p>It is used to chat, plan with you and add advice to your briefs. What the secretary remembers is stored only on this iPhone and can be deleted at any time.</p>
+    <p>Novi does not store the content above, and Anthropic does not use it to train models. For Lock Screen countdowns, only each item's type and time (never its name) are kept on the server so they start on time; they are deleted when the countdown ends or when you turn off the AI secretary.</p>
+  </div>
+  <h3>More detail</h3>
+  <ul>
+    <li><strong>When it is sent:</strong> only while the AI secretary is on: when you send a line in chat, ask the secretary to plan or change something, open a brief with the secretary's advice, when the secretary gets a suggestion ready on its own (study time, a clash), or when you tap "Plan it" on a trip.</li>
+    <li><strong>Timetable:</strong> your timetable includes class names, times and rooms. When you ask in chat to change your timetable, the whole weekly timetable and the term dates are sent so the AI can find the class to change.</li>
+    <li><strong>Trip plans:</strong> besides the place, dates, transport and preferences you enter, the plans and class names already on those days, and what the secretary remembers, are sent so the trip avoids your busy times.</li>
+    <li><strong>Photos:</strong> Apple's Vision reads the text in a photo on your phone. Only that text is sent, never the photo itself.</li>
+    <li><strong>Web search:</strong> Novi does not use web search at present. Before turning it on, we would update this policy and ask you again in the App.</li>
+    <li><strong>Daily answers:</strong> the AI secretary has a daily limit that depends on your plan; Me → General settings → Plan &amp; AI → AI shows how many are left today. The limit is a ceiling, not a promise: when the whole service has used up the day's budget, or the server is busy or can't be reached, the AI secretary pauses and the features on your phone take over (see "On-device AI").</li>
+    <li><strong>Plan checks:</strong> the free plan and Novi Pro send the same content. The only differences: Novi Pro requests include Apple's signed proof of the subscription, and early users and people who bought Novi Plus before 2.0 include Apple's signed proof of first download or purchase, so the server can confirm the plan. Novi Pro gives more answers a day and uses a stronger model for some requests.</li>
+    <li><strong>App Attest:</strong> each request carries an Apple App Attest signature showing it comes from the real Novi. What the server keeps for this is listed under "What the server keeps".</li>
+    <li><strong>What the secretary remembers:</strong> the secretary keeps things you mention in chat that will matter later. They are stored on this iPhone and sent along when the secretary replies or plans. While the AI secretary is on, delete them in Me → General settings → Plan &amp; AI → AI → What the secretary remembers, by swiping left or with "Clear all". Removing the App deletes them too.</li>
+    <li><strong>Anthropic:</strong> Anthropic handles these requests under its commercial terms and does not use them to train models. It normally deletes them within 30 days; content its safety systems flag as possibly violating its usage policy may be kept for up to 2 years.</li>
+    <li><strong>After you turn it off:</strong> the App sends nothing more and tells the server to delete its Lock Screen countdown records.</li>
+  </ul>
 
-  <h2>Network</h2>
-  <p>The News page, and custom briefs with headlines, connect to the publishers' public RSS feeds (BBC, CBC, ESPN, The Guardian, The Verge and others) to read headlines; iOS may fetch a brief's headlines in the background ahead of time. Articles open in an in-app Safari view on the publisher's own site. Those connections go directly from your device; the App does not relay them and sends none of your records.</p>
-  <p>Backup files and the wrong-sentence log stay on your phone. They leave it only when you share them yourself.</p>
-  <p>To tell you about updates, the App now and then asks Apple's iTunes lookup service (itunes.apple.com) for Novi's latest version on the App Store. That request carries only Novi's app identifier and your country or region, none of your records.</p>
-
-  <h2>Voice input</h2>
-  <p>The first time you tap the microphone in the chat bar, iOS asks for Microphone and Speech Recognition access. Speech is recognised on the phone where it supports that, and otherwise by Apple's speech recognition service. The words only fill the input field; nothing is sent anywhere until you tap Send.</p>
+  <h2>Lock Screen countdowns</h2>
+  <p>While the AI secretary is on, so that Lock Screen countdowns start and end on time even when Novi is closed, the App sends the server the coming countdowns to keep: each one's ID, type (homework, exam, plan or to-do) and time, along with Apple's push tokens, the App's language and two fixed words ("Next up" and "It's time"). <strong>Names are never sent</strong>; each countdown reads its name on the phone. Each countdown is removed from the server once its time has passed, and the whole record is deleted about 9 hours after the last one. When you turn off the AI secretary, the App tells the server to delete it. If you turn off "Lock Screen countdown" in Settings, no countdowns are sent.</p>
 
   <h2>On-device AI</h2>
-  <p>On iPhones with Apple Intelligence, Novi uses Apple's language model built into the phone to read harder sentences and to chat, looking at your plans for the next few days while it does. All of this runs on your phone; your sentences and plans never leave it. You can turn it off in General Settings → AI. If you also turn on Cloud AI, lines and chat go to the cloud first (see the next section); when Cloud AI is off or the day's answers are used up, the phone's built-in model handles them, and that part still runs entirely on your phone.</p>
+  <p>On iPhones with iOS 26 or later that support Apple Intelligence and the App's language, Novi uses Apple's language model built into the phone to read lines and make small talk when the AI secretary is off, the day's answers are used up, or the server does not answer. This runs entirely on your phone and nothing goes to Novi's server; the phone's model is never given your plans. Tap the sparkles button by the chat field to turn AI reading off and write lines in the example format instead.</p>
 
-  <h2>Cloud AI (off by default, asked once when you first use Novi)</h2>
-  <p>Cloud AI lets Novi follow lines that are not quite clear, ask you when it is unsure, and chat. It is off by default; Novi asks about it once when you first use the App, and you can turn it on or off at any time in General Settings → AI. With it off, Novi sends nothing to the cloud.</p>
-  <p>With it on, the lines you type in chat go to the cloud first, and the rules on your phone take over only when the cloud does not answer. What is sent: <strong>the sentence you just typed</strong>, <strong>the last few messages</strong> (so Novi can follow your answer to its question), <strong>the titles of your open items</strong>, and the nickname and tone you chose. If you have Novi Plus (including the early-bird gift), Novi also sends <strong>the titles and times of your open homework, exams, events and to-dos for the next 7 days</strong>, undated to-dos, today's and tomorrow's classes and your daily goals' progress, so it can answer with your schedule in view. It goes through Novi's server on Cloudflare to Anthropic's Claude, which reads it or replies. The free plan has 30 answers a day; after that nothing more is sent that day and the phone takes over.</p>
-  <p><strong>Photos:</strong> when you send a photo in chat (a timetable, say), Apple's Vision reads the text in it on your phone. With Cloud AI on, what is sent is that text, never the photo itself.</p>
-  <p>To confirm requests come from the real Novi, the App uses Apple's App Attest. The server keeps that install's public key and the day's count of answers, filed under a random install ID that is not linked to you and contains no personal information; if the install goes unused for 90 days, they are deleted automatically. For Novi Plus, the App includes Apple's signed proof of purchase; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after 6 hours. When Apple reports that a purchase was refunded or revoked, the server records a hash of that purchase and stops accepting it. Novi's server does not store what you send or write it to its logs. Anthropic handles these requests under its commercial terms and does not use them to train models; it normally deletes them within 30 days, but content its safety systems flag as possibly violating its usage policy may be kept for up to 2 years.</p>
-  <p><strong>Lock Screen countdown cards:</strong> with Cloud AI on, so that the countdown cards on your Lock Screen start and end on time while Novi is closed, the App sends our server the next few cards' IDs, kinds (such as exam or event) and times, along with Apple's push tokens and the App's language, and the server keeps them. <strong>Titles are not sent</strong>; each card reads its title on the phone. The server deletes this about 9 hours after the last card's time, and when you turn Cloud AI off, the App tells the server to delete it.</p>
-
-  <h2>AI secretary (cloud, subscription only, off by default)</h2>
-  <p>The AI secretary comes with the Novi Pro subscription. It is off by default and needs its own agreement: the App asks you once after you subscribe, and you can also turn it on later in General Settings → AI. Paying is not agreeing. Once you agree, besides what Cloud AI sends, Novi also sends <strong>the titles and times of your homework, exams, events and to-dos for the next 14 days</strong>, today's and tomorrow's classes, <strong>each course's current grade and target</strong>, the study time ticked this week, and what the secretary remembers, through Novi's server on Cloudflare to Anthropic's Claude, which reads it, replies, plans your week or writes advice for a custom brief. When the secretary suggests study time or a fix for a clash, the App sends that card's facts (the titles and times involved) to the server so it can word what Novi says.</p>
-  <p>To confirm the subscription is active, the App includes Apple's signed proof of it; the server checks it and does not keep the proof itself, only a hash of it marked as confirmed, deleted after one hour. One subscription can be used on up to 5 installs a day (reinstalling the App counts as a new install); to check this, the server records hashes of the subscription and the install IDs, deleted after two days. App Attest works as described under Cloud AI.</p>
-  <p>The AI secretary can remember things you mention in chat that will matter later (such as "math is my weakest subject", or anything you say after "remember:"), up to 30 items. These are stored only on your iPhone and sent along only with chat and brief requests. Delete them one by one or all at once in Settings → What the secretary remembers.</p>
-  <p>Novi's server does not store this content or write it to its logs; the day's count is kept with the install's record, as for Cloud AI, and deleted after 90 days without use. Anthropic's handling and retention are as in the section above. Turn off the AI secretary or cancel the subscription at any time and nothing more is sent.</p>
-
-  <h2>Where data is processed</h2>
-  <p>Novi's server runs on Cloudflare, and Anthropic is a US company. What is sent with Cloud AI or the AI secretary on may be processed outside your country or region, including in the United States. Cloudflare sees the IP address of each connection; Novi uses it only to limit how many requests one source can make in a short time and does not keep it.</p>
+  <h2>Voice input</h2>
+  <p>The first time you tap the microphone in the chat bar, iOS asks for Microphone and Speech Recognition access. Speech is recognised on the phone where it supports that (the phone may first download a speech model from Apple), and otherwise by Apple's speech recognition service. The words only fill the input field; nothing is sent anywhere until you tap Send.</p>
 
   <h2>Weather and location</h2>
-  <p>When you turn on weather in a custom brief, or ask about the weather in chat ("will it rain tomorrow?"), the App asks for your location, sends coordinates rounded to about one kilometre to Apple's WeatherKit for the forecast, and asks Apple's geocoding service for the name of the city you are in. These requests contain no name, account or records of yours. The App keeps only the forecast and place name on your phone, not the coordinates. If you never use weather, these connections never happen.</p>
+  <p>When you turn on weather in a custom brief, or ask about the weather in chat ("will it rain tomorrow?"), the App asks for your location, sends coordinates rounded to about one kilometre to Apple's WeatherKit for the forecast, and asks Apple's geocoding service for the name of your city. With weather on in a brief, the App looks again when it opens or refreshes in the background. These requests contain no name, account or records of yours. The App keeps only the forecast and the city name on your phone, never the coordinates. If you never use weather, these connections never happen.</p>
+
+  <h2>Calendar</h2>
+  <p>Once you let Novi use your calendar, Plans can show your Apple Calendar events, and Novi creates a "Novi" calendar in your default calendar account and writes the names, times and notes of Novi's plans there. If that account is iCloud, Apple syncs them to your iCloud and your other devices; we have no access to them. Turning off "Copy Novi's plans to Calendar" deletes the "Novi" calendar. While the AI secretary is on and Plans shows your calendar, event names and times are sent with requests, as the consent screen lists.</p>
+
+  <h2>Exchange rates</h2>
+  <p>When you change the currency for spending in Settings and you already have amounts or a budget, the App asks ExchangeRate-API's rate service (open.er-api.com) for the rate. The request carries only the currency code, none of your records; the service sees the connection's IP address.</p>
+
+  <h2>Update check</h2>
+  <p>To tell you about updates, the App asks Apple's iTunes lookup service (itunes.apple.com) for Novi's latest version on the App Store, at most once every 12 hours. The request carries only Novi's app identifier and your country or region, none of your records.</p>
+
+  <h2>Notifications, alarms and diary</h2>
+  <p>Reminders use iOS local notifications, scheduled on your phone; they never pass through a server. Items you set to ring like an alarm ring through iOS's alarm feature on your phone. You can lock your diary with Face ID; the check happens only on your phone, and Novi never gets your face data.</p>
 
   <h2>Purchases</h2>
-  <p>Novi Plus and Novi Pro are bought through Apple's App Store. Apple handles the payment; we never receive your payment details.</p>
+  <p>Novi Pro and "Buy Novi a coffee" are bought through Apple's App Store. Apple handles the payment; we never receive your payment details. For the Apple proofs the App attaches to AI requests, see "Plan checks" under AI secretary.</p>
 
-  <h2>This website</h2>
-  <p>heynovi.app is hosted on GitHub Pages. The site uses no cookies, analytics or trackers and embeds no third-party content. The site language you pick is saved in your browser's localStorage and stays on your device. The typing demo on the home page runs in your browser and sends nothing you type. GitHub logs visitors' IP addresses for security; see <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's documentation</a>.</p>
+  <h2>What the server keeps</h2>
+  <p>Novi's server runs on Cloudflare. It does not keep what you send. It keeps only these records, which the service needs to work:</p>
+  <ul>
+    <li><strong>Install verification:</strong> the App Attest public key and counter, and the day's count of answers, filed under an install ID the App makes up at random, not linked to who you are. If the install goes unused for 90 days, they are deleted automatically. The one-time challenge used for verification expires after 5 minutes.</li>
+    <li><strong>Novi Pro check:</strong> a hash of the subscription proof and a hash of the original purchase; never the proof itself. Deleted after 1 hour.</li>
+    <li><strong>Installs per subscription:</strong> one subscription can be used on up to 5 installs a day (reinstalling the App counts as a new install). To check this, the server records hashes of the subscription and the install IDs, deleted after 2 days.</li>
+    <li><strong>Early user and Novi Plus check:</strong> a hash of the proof marked as confirmed, deleted after 6 hours.</li>
+    <li><strong>Refunds:</strong> when Apple reports that a purchase was refunded or revoked, the server records a hash of that purchase and the time of the notice, and stops accepting it; if Apple reports the refund was reversed, it is accepted again. This record has no set deletion date.</li>
+    <li><strong>Lock Screen countdowns:</strong> what is kept and when it is deleted is under "Lock Screen countdowns".</li>
+    <li><strong>Rate limits:</strong> the server limits how many requests can be made in a minute, by the connection's IP address (verification steps) and by install ID (AI requests). Cloudflare does the counting.</li>
+    <li><strong>Service usage:</strong> the total the AI has cost that day, with no user data in it, so the service can pause when the day's budget is used up.</li>
+    <li><strong>Cloudflare's service logs:</strong> connections pass through Cloudflare, and its service logs may include your IP address and each request's address and time; Novi uses them to fix errors. Novi's code does not write what you send into any log.</li>
+  </ul>
 
-  <h2>Deleting your data</h2>
-  <p>Items can be deleted one by one inside the App. To delete everything, remove the App from your iPhone; the data on your phone is deleted with it. Once Cloud AI and the AI secretary are off, nothing more is sent, and the install's record on the server is deleted after 90 days without use.</p>
+  <h2>Where data is processed</h2>
+  <p>Novi's server runs on Cloudflare, and Anthropic is a US company. What is sent with the AI secretary on may be processed outside your country or region, including in the United States.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Calendar:</strong> shows your events on Plans and writes the "Novi" calendar.</li>
+    <li><strong>Location (while using the App):</strong> looks up the weather and your city's name.</li>
+    <li><strong>Microphone and Speech Recognition:</strong> voice input.</li>
+    <li><strong>Photos (add only):</strong> saves share cards to your Photos. Photos are picked with the system picker, so Novi gets only the ones you choose.</li>
+    <li><strong>Face ID:</strong> unlocks your diary.</li>
+    <li><strong>Alarms:</strong> lets the items you choose ring like an alarm.</li>
+    <li><strong>Notifications:</strong> reminders and Lock Screen countdowns.</li>
+  </ul>
+  <p>You can turn any of these off in iPhone Settings → Novi.</p>
 
   <h2>Children's privacy</h2>
-  <p>Cloud AI and the AI secretary are for users aged 13 and over. Both are off by default and turn on only when the user agrees; the AI secretary also needs a subscription. If you are under 13, please don't turn them on. If you are under the age of majority where you live, get a parent's or guardian's permission before turning on cloud features or buying. We do not knowingly collect personal information from children under 13; a parent who finds that a child has turned on cloud features can turn them off in General Settings → AI, or email us for help.</p>
+  <p>The AI secretary is for users aged 13 and over. If you are under 13, please don't turn it on. If you are under the age of majority where you live, get a parent's or guardian's permission before turning on the AI secretary or buying anything. We do not knowingly collect personal information from children under 13. A parent who finds that a child has turned on the AI secretary can turn it off in Me → General settings → Plan &amp; AI → AI, or email us for help.</p>
 
   <h2>Your rights and who is responsible</h2>
   <p>The person responsible for this policy is Novi's developer, Jerry Tai (British Columbia, Canada). Email us to ask what information we hold about you, or to have it corrected or deleted; we will answer within 30 days. If you have a concern about how it is handled, you can also complain to the privacy authority where you live (in Canada, the Office of the Privacy Commissioner).</p>
 
+  <h2>This website</h2>
+  <p>heynovi.app is hosted on GitHub Pages. The site uses no cookies, analytics or trackers and embeds no third-party content. The site language you pick is saved in your browser's localStorage and stays on your device. The typing demo on the home page runs in your browser and sends nothing you type. GitHub logs visitors' IP addresses for security; see <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's documentation</a>.</p>
+
   <h2>Changes</h2>
-  <p>Any update to this policy will be posted on this page with a new effective date.</p>
+  <p>Any update to this policy will be posted on this page with a new effective date. If the AI secretary is to send more than it does now, the App will ask you again first.</p>
 
   <h2>Contact</h2>
   <p>Questions? Email <a href="mailto:jerrytai8888@gmail.com">jerrytai8888@gmail.com</a></p>
+
+  <h2>Before Novi 2.0</h2>
+  <p>Versions of Novi before 2.0 (1.5, for example) work differently:</p>
+  <ul>
+    <li>Cloud AI and the AI secretary are agreed to separately, and both are off by default. Cloud AI sends the line you just typed, the last few messages, the titles of your open items, and the nickname and tone you chose. With Novi Plus (including the early-bird gift), it also sends the titles and times of your homework, exams, plans and to-dos for the next 7 days, undated to-dos, today's and tomorrow's classes, and your daily goals' progress. With Cloud AI on, Lock Screen countdowns are also started and ended through the server as described above.</li>
+    <li>The AI secretary comes with Novi Pro. It needs a subscription and its own agreement, and turns off when the subscription is cancelled. It also sends your items for the next 14 days, each course's grade and target, this week's study time and what the secretary remembers.</li>
+    <li>The News page, and custom briefs with headlines, connect directly from your phone to publishers' public RSS feeds (such as BBC, CBC, The Guardian and The Verge) to read headlines; articles open in an in-app Safari view.</li>
+    <li>Novi Plus can be bought in the App. The server's handling and retention, and Anthropic's handling, are as described above.</li>
+  </ul>
+
+  <p class="meta">Changes: December 11, 2026, rewritten for Novi 2.0 (one AI secretary switch, trip plans, exchange rates, what the server keeps). December 8, 2026, added photos, calendar, weather and the update check. December 7, 2026, updated for the server's changes.</p>
 </section>
 </main>
 
