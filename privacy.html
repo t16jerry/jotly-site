@@ -109,7 +109,7 @@
   <h2>伺服器保存的紀錄</h2>
   <p>Novi 的伺服器在 Cloudflare 上執行。它不保存你傳送的內容，只保存下面這些運作需要的紀錄：</p>
   <ul>
-    <li><strong>安裝的驗證紀錄：</strong>App Attest 的公開金鑰和計數器、當天已用的次數，存放在一個由 App 隨機產生、與你身分無關的安裝代碼下。這次安裝 90 天沒有使用，就自動刪除。例外：2026 年 12 月 7 日以前完成驗證、之後沒再連線的安裝，公開金鑰和計數器留在舊的儲存區，沒有刪除期限；這些安裝下次連線時會移到新的儲存區，開始適用 90 天的規則。驗證用的一次性挑戰碼 5 分鐘內有效。</li>
+    <li><strong>安裝的驗證紀錄：</strong>App Attest 的公開金鑰和計數器、當天已用的次數，存放在一個由 App 隨機產生、與你身分無關的安裝代碼下。這次安裝 90 天沒有使用，就自動刪除。驗證用的一次性挑戰碼 5 分鐘內有效。</li>
     <li><strong>Novi Pro 確認：</strong>訂閱證明的雜湊值，以及原始購買的雜湊值；不保存證明本身。1 小時後刪除。</li>
     <li><strong>訂閱的安裝數：</strong>同一個訂閱每天最多在 5 個安裝使用（重裝 App 算新的安裝）。為了檢查這點，伺服器以雜湊值記下訂閱和安裝代碼，2 天後刪除。</li>
     <li><strong>早鳥和 Novi Plus 確認：</strong>證明的雜湊值和「已確認」，6 小時後刪除。</li>
@@ -253,7 +253,7 @@
   <h2>What the server keeps</h2>
   <p>Novi's server runs on Cloudflare. It does not keep what you send. It keeps only these records, which the service needs to work:</p>
   <ul>
-    <li><strong>Install verification:</strong> the App Attest public key and counter, and the day's count of answers, filed under an install ID the App makes up at random, not linked to who you are. If the install goes unused for 90 days, they are deleted automatically. One exception: for an install verified before December 7, 2026 that has not connected since, the public key and counter remain in an older store with no set deletion date; the next time such an install connects, they move to the new store and the 90-day rule applies. The one-time challenge used for verification expires after 5 minutes.</li>
+    <li><strong>Install verification:</strong> the App Attest public key and counter, and the day's count of answers, filed under an install ID the App makes up at random, not linked to who you are. If the install goes unused for 90 days, they are deleted automatically. The one-time challenge used for verification expires after 5 minutes.</li>
     <li><strong>Novi Pro check:</strong> a hash of the subscription proof and a hash of the original purchase; never the proof itself. Deleted after 1 hour.</li>
     <li><strong>Installs per subscription:</strong> one subscription can be used on up to 5 installs a day (reinstalling the App counts as a new install). To check this, the server records hashes of the subscription and the install IDs, deleted after 2 days.</li>
     <li><strong>Early user and Novi Plus check:</strong> a hash of the proof marked as confirmed, deleted after 6 hours.</li>
