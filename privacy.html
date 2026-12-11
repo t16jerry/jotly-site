@@ -48,7 +48,7 @@
   <div class="consent" id="consent-zh">
     <p>使用 AI 秘書時，以下內容會傳到 Novi 的伺服器，再交給 Anthropic 的 Claude 處理：</p>
     <ul>
-      <li>你輸入的句子、照片裡讀到的文字，和最近最多 16 句對話（含 Novi 的回覆）</li>
+      <li>你輸入的句子、照片或 PDF（例如課綱）裡讀到的文字，和最近最多 16 句對話（含 Novi 的回覆）</li>
       <li>作業、考試、行程和待辦（名稱、時間和備註），包括近 30 天完成或已過的，和到學期末的</li>
       <li>未來一週和你問到那天的課表（含教室）；在聊天裡改課表時，會送整週課表和學期日期</li>
       <li>Apple 行事曆的活動（名稱和時間，只在「行程」顯示行事曆時）</li>
@@ -60,6 +60,7 @@
     </ul>
     <p>這些內容用於聊天、安排計畫，以及在簡報中提供建議。問到景點、營業時間、價格這類外面的資訊，或排出遊攻略時，會用你的問題或攻略填的內容上網搜尋，不含其他資料。秘書記得的事只存在這支手機，關掉 AI 也能隨時查看和刪除。</p>
     <p>Novi 不會儲存上面這些內容，Anthropic 也不會用於訓練模型。鎖定畫面的倒數會把類別、時間、卡片代號和推播用的代碼（不含名稱）存在伺服器，用來準時顯示；倒數結束或關閉 AI 秘書時刪除。</p>
+    <p>推薦地點時，只把地點名稱和地區送到 Google Maps 查詢評分和照片。</p>
   </div>
   <h3>補充說明</h3>
   <ul>
@@ -68,7 +69,7 @@
     <li><strong>課表：</strong>課表包含課名、時間和教室。你在聊天要求修改課表時，會送出整份每週課表和學期日期，讓 AI 找到要改的那一堂。</li>
     <li><strong>出遊攻略：</strong>除了你填寫的地點、日期、交通方式和偏好，也會送出那幾天已排好的行程和課程（名稱和時間）、「行程」顯示行事曆時那幾天的 Apple 行事曆活動（名稱和時間），以及秘書記得的事，讓攻略避開忙碌的時段。</li>
     <li><strong>照片：</strong>照片裡的文字由 Apple 的 Vision 在手機上讀取，送出的只有讀到的文字，不會傳送照片本身。</li>
-    <li><strong>課綱：</strong>拍課綱或選課綱 PDF 時，文字在手機上讀出（照片由 Apple 的 Vision 讀取），只把文字送到伺服器交給 Claude，找出考試和作業的日期與各項配分，再傳回手機。不會傳送照片或 PDF 本身，伺服器也不保存這些文字。</li>
+    <li><strong>課綱：</strong>AI 秘書開啟時，可以拍課綱或選課綱 PDF。文字在手機上讀出（照片由 Apple 的 Vision 讀取），只把文字送到伺服器交給 Claude，找出考試和作業的日期與各項配分，再傳回手機，算一次當天的 AI 次數。找到的項目會先列出來，你勾選並按「帶入」後才存進課業。不會傳送照片或 PDF 本身，伺服器也不保存這些文字。</li>
     <li><strong>網路搜尋：</strong>AI 秘書開啟時，你在聊天裡問到景點、營業時間、價格、交通、活動這類外面的資訊，或排出遊攻略時，伺服器會請 Anthropic 的網路搜尋功能上網查資料。搜尋只用你那一句問題和現在的時間，或攻略填的地點、日期、交通方式、偏好和補充說明；秘書記得的事、你的行程、課表和成績都不會放進搜尋。搜尋從 Anthropic 那邊發出，不是從你的手機。回答會註明資料來源，但資料可能已經過時，請以官方資訊為準。</li>
     <li><strong>每日次數：</strong>AI 秘書每天有次數上限，依方案不同，「我的 → 一般設定 → AI」會顯示今天還剩幾次。次數是上限，不是保證。當天次數用完時，改由手機上的功能處理（見「手機內建 AI」）；全站當天的額度用完、伺服器忙碌或無法連線時，AI 秘書會暫停，Novi 會問你要不要改用不需要網路的規則模式。</li>
     <li><strong>方案確認：</strong>免費方案和 Novi Pro 送出的內容相同。差別只有：Novi Pro 的請求會附上 Apple 簽署的訂閱證明；早鳥用戶和 2.0 以前買過 Novi Plus 的人，會附上 Apple 簽署的首次下載證明或購買證明，讓伺服器確認方案。這些證明的內容由 Apple 定義（例如交易編號、商品、日期和商店地區），伺服器只保存它們的雜湊值。Novi Pro 每天可用的次數較多，部分請求使用較強的模型。</li>
@@ -105,7 +106,7 @@
   <p>允許 Novi 使用行事曆後，有兩個獨立的選項，預設都關閉。開啟「在行程頁顯示行事曆」，「行程」頁會顯示你的 Apple 行事曆活動。開啟「將 Novi 的行程寫入行事曆」，Novi 會在你預設的行事曆帳號裡建立「Novi」行事曆，寫入未來行程和考試的名稱、時間和備註（開啟「一併寫入作業截止日」時也包含作業）。那個帳號是 iCloud 時，這些內容會由 Apple 同步到你的 iCloud 和其他裝置，我們無法存取。關閉「將 Novi 的行程寫入行事曆」時，「Novi」行事曆會一併刪除。AI 秘書開啟、且「行程」顯示行事曆時，活動的名稱和時間會隨請求送出，如同意畫面所列。</p>
 
   <h2>學校行事曆連結</h2>
-  <p>你可以貼上學校課程系統（例如 Brightspace、Canvas、Moodle）的行事曆訂閱連結。之後手機會直接向學校的伺服器下載這份行事曆，讀出作業、考試和課程的名稱與日期，存成這支手機上的課業，並在你打開 App 時更新。這個連結只存在這支手機的鑰匙圈（Keychain），不會傳到 Novi 的伺服器，也不會交給 AI；下載時，學校的伺服器會看到你的 IP 位址。帶進來的項目和你自己輸入的一樣存在手機上；AI 秘書開啟時，會依同意畫面所列隨請求送出。這個連結可以讀取你的課程行事曆，請不要分享給別人。</p>
+  <p>你可以貼上學校課程系統（例如 Brightspace、Canvas、Moodle）的行事曆訂閱連結。之後手機會直接向學校的伺服器下載這份行事曆，讀出作業、考試和課程的名稱與日期，存成這支手機上的課業，並在你打開 App 時更新。這個連結只存在這支手機的鑰匙圈（Keychain），不會同步到其他裝置、不在 Novi 的備份匯出裡，不會傳到 Novi 的伺服器，也不會交給 AI；下載時，學校的伺服器會看到你的 IP 位址。帶進來的項目和你自己輸入的一樣存在手機上；AI 秘書開啟時，會依同意畫面所列隨請求送出。這個連結可以讀取你的課程行事曆，請不要分享給別人。要移除連結，到「我的 → 一般設定 → 提醒與通知 → 行事曆 → 學校行事曆 → 移除連結」；已帶進來的作業和考試會留著，可以自己刪除。刪除 App 時，iOS 不一定會清掉鑰匙圈裡的連結；重新安裝並打開 Novi 時，舊連結會被刪除。</p>
 
   <h2>匯率</h2>
   <p>你在設定更改記帳幣別、且已有金額或預算時，App 會連到 ExchangeRate-API 的匯率服務（open.er-api.com）查詢匯率。請求只帶貨幣代碼，不含你的記錄；對方會看到連線的 IP 位址。</p>
@@ -143,6 +144,7 @@
   <h2>權限一覽</h2>
   <ul>
     <li><strong>行事曆：</strong>在「行程」顯示你的活動，並寫入「Novi」行事曆。</li>
+    <li><strong>相機：</strong>拍課綱。文字在手機上讀出，照片不會上傳。</li>
     <li><strong>位置（使用 App 期間）：</strong>查詢天氣和城市名稱。</li>
     <li><strong>麥克風、語音辨識：</strong>語音輸入。</li>
     <li><strong>照片（只限新增）：</strong>把分享卡存到相簿。選照片時使用系統的選擇器，Novi 只拿到你選的那幾張。</li>
@@ -209,7 +211,7 @@
   <div class="consent" id="consent-en">
     <p>When you use the AI secretary, the following is sent to Novi's server and passed to Anthropic's Claude:</p>
     <ul>
-      <li>What you type, text read from your photos, and up to the last 16 lines of the conversation (Novi's replies included)</li>
+      <li>What you type, text read from your photos or PDFs (such as a syllabus), and up to the last 16 lines of the conversation (Novi's replies included)</li>
       <li>Your homework, exams, plans and to-dos (names, times and notes), including those finished or past in the last 30 days and those to the end of the term</li>
       <li>Your timetable for the coming week and for any day you ask about (rooms included); when you change your timetable in chat, the whole week's timetable and your term dates</li>
       <li>Apple Calendar events (names and times, only when Plans shows your calendar)</li>
@@ -221,6 +223,7 @@
     </ul>
     <p>It is used to chat, plan with you and add advice to your briefs. When you ask about places, opening hours, prices and the like, or make a trip plan, your question or what you entered for the trip is used for a web search, and nothing else. What the secretary remembers is stored only on this iPhone; you can view and delete it at any time, even with the AI off.</p>
     <p>Novi does not store the content above, and Anthropic does not use it to train models. For Lock Screen countdowns, each item's type, time, card ID and push token (never its name) are kept on the server so they start on time; they are deleted when the countdown ends or when you turn off the AI secretary.</p>
+    <p>When suggesting places, only the place name and area go to Google Maps to look up ratings and photos.</p>
   </div>
   <h3>More detail</h3>
   <ul>
@@ -229,7 +232,7 @@
     <li><strong>Timetable:</strong> your timetable includes class names, times and rooms. When you ask in chat to change your timetable, the whole weekly timetable and the term dates are sent so the AI can find the class to change.</li>
     <li><strong>Trip plans:</strong> besides the place, dates, transport and preferences you enter, the plans and classes already on those days (names and times), the Apple Calendar events on those days when Plans shows your calendar (names and times), and what the secretary remembers are sent so the trip avoids your busy times.</li>
     <li><strong>Photos:</strong> Apple's Vision reads the text in a photo on your phone. Only that text is sent, never the photo itself.</li>
-    <li><strong>Syllabus:</strong> when you photograph a syllabus or pick a syllabus PDF, the text is read on your phone (Apple's Vision reads photos), and only that text goes to the server and on to Claude, which picks out exam and assignment dates and how much each part counts and sends them back to your phone. The photo or PDF itself is never sent, and the server does not keep the text.</li>
+    <li><strong>Syllabus:</strong> while the AI secretary is on, you can scan a syllabus or pick a syllabus PDF. The text is read on your phone (Apple's Vision reads photos), and only that text goes to the server and on to Claude, which picks out exam and assignment dates and how much each part counts and sends them back to your phone; this counts as one of the day's AI answers. What it finds is listed first, and nothing is saved to your coursework until you tick items and tap "Add". The photo or PDF itself is never sent, and the server does not keep the text.</li>
     <li><strong>Web search:</strong> while the AI secretary is on, when you ask in chat about things outside the App, such as places, opening hours, prices, transport or events, or when you make a trip plan, the server asks Anthropic's web search to look it up. The search uses only your question and the current time, or the place, dates, transport, preferences and extra notes you entered for the trip; what the secretary remembers, your plans, timetable and grades are never put into a search. The search is sent from Anthropic's side, not from your phone. Answers name their sources, but the information may be out of date, so check official sources.</li>
     <li><strong>Daily answers:</strong> the AI secretary has a daily limit that depends on your plan; Me → General settings → AI shows how many are left today. The limit is a ceiling, not a promise. When your answers for the day are used up, the features on your phone take over (see "On-device AI"); when the whole service has used up the day's budget, or the server is busy or can't be reached, the AI secretary pauses and Novi asks whether to switch to rules mode, which needs no network.</li>
     <li><strong>Plan checks:</strong> the free plan and Novi Pro send the same content. The only differences: Novi Pro requests include Apple's signed proof of the subscription, and early users and people who bought Novi Plus before 2.0 include Apple's signed proof of first download or purchase, so the server can confirm the plan. Apple defines what these proofs contain (such as transaction IDs, the product, dates and the storefront); the server keeps only hashes of them. Novi Pro gives more answers a day and uses a stronger model for some requests.</li>
@@ -266,7 +269,7 @@
   <p>Once you let Novi use your calendar, there are two separate options, both off by default. With "Show calendar events on Plans" on, Plans shows your Apple Calendar events. With "Copy Novi's plans to Calendar" on, Novi creates a "Novi" calendar in your default calendar account and writes the names, times and notes of your upcoming plans and exams there (homework too, with "Include homework due dates" on). If that account is iCloud, Apple syncs them to your iCloud and your other devices; we have no access to them. Turning off "Copy Novi's plans to Calendar" deletes the "Novi" calendar. While the AI secretary is on and Plans shows your calendar, event names and times are sent with requests, as the consent screen lists.</p>
 
   <h2>School calendar link</h2>
-  <p>You can paste the calendar subscription link from your school's course system (such as Brightspace, Canvas or Moodle). Your phone then downloads that calendar directly from the school's server, reads the names and dates of assignments, exams and classes, saves them on this iPhone as your coursework, and refreshes them when you open the App. The link is kept only in this iPhone's Keychain. It is never sent to Novi's server and never given to the AI; when your phone downloads the calendar, the school's server sees your IP address. Items brought in are stored on your phone like ones you type yourself; while the AI secretary is on, they are sent with requests as the consent screen lists. The link can read your course calendar, so don't share it with anyone.</p>
+  <p>You can paste the calendar subscription link from your school's course system (such as Brightspace, Canvas or Moodle). Your phone then downloads that calendar directly from the school's server, reads the names and dates of assignments, exams and classes, saves them on this iPhone as your coursework, and refreshes them when you open the App. The link is kept only in this iPhone's Keychain. It does not sync to your other devices, is not in Novi's backup export, and is never sent to Novi's server and never given to the AI; when your phone downloads the calendar, the school's server sees your IP address. Items brought in are stored on your phone like ones you type yourself; while the AI secretary is on, they are sent with requests as the consent screen lists. The link can read your course calendar, so don't share it with anyone. To remove it, go to Me → General settings → Reminders & Notifications → Calendar → School Calendar → Remove Link; homework and exams already brought in stay, and you can delete them yourself. iOS may keep the link in the Keychain when you delete the App; when you reinstall and open Novi, the old link is deleted.</p>
 
   <h2>Exchange rates</h2>
   <p>When you change the currency for spending in Settings and you already have amounts or a budget, the App asks ExchangeRate-API's rate service (open.er-api.com) for the rate. The request carries only the currency code, none of your records; the service sees the connection's IP address.</p>
@@ -304,6 +307,7 @@
   <h2>Permissions</h2>
   <ul>
     <li><strong>Calendar:</strong> shows your events on Plans and writes the "Novi" calendar.</li>
+    <li><strong>Camera:</strong> scanning a syllabus. The text is read on your phone, and the photo is never uploaded.</li>
     <li><strong>Location (while using the App):</strong> looks up the weather and your city's name.</li>
     <li><strong>Microphone and Speech Recognition:</strong> voice input.</li>
     <li><strong>Photos (add only):</strong> saves share cards to your Photos. Photos are picked with the system picker, so Novi gets only the ones you choose.</li>
