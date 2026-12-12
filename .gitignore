@@ -1,0 +1,10 @@
+# Secrets and work files never go on the public site (security review 12/12)
+.env*
+*.p8
+*.p12
+*.pem
+AuthKey_*
+.impeccable/
+PRODUCT.md
+proto/
+.DS_Store
