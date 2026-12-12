@@ -12,9 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE_URL = "https://apps.apple.com/app/id6829156001"
 EMAIL = "jerrytai8888@gmail.com"
 # 2.0 (戴董 12/7): everyone gets the AI secretary free; Novi Pro buys more AI use, not another tier.
-# Daily AI answers match the server (novi-api FREE_DAILY 30, PRO_DAILY 200); Pro's planning runs on the stronger model.
+# Daily AI answers match the server (novi-api FREE_DAILY 30, PRO_DAILY 200). Pro is told as about PRO_TIMES× the free plan's
+# AI usage and a more powerful model, never as a count (戴董 12/11; the app's CloudBrain.proTimes rounds the same way).
 # Still open, so not on the page: Novi Plus, the early-bird gift, any trial.
 FREE_DAILY, PRO_DAILY = 30, 200
+PRO_TIMES = max(1, round(PRO_DAILY / FREE_DAILY))
 PRO_MONTH, PRO_YEAR = "US$4.99", "US$29.99"   # US App Store, checked 12/7
 
 # Kept in step with META in site.js.
@@ -317,8 +319,8 @@ PLANS = [
      "Novi 2.0 起：AI 秘書、記事、提醒、課業、行事曆同步、課表（可拍照匯入）、成績、記帳、日記、專注計時和整個衣櫥，全部免費，不限筆數。AI 每天 %d 次。" % FREE_DAILY,
      "From Novi 2.0: the AI secretary, notes, reminders, schoolwork, calendar sync, timetable (photo import too), grades, spending, diary, focus timer and the whole wardrobe. All free, with no limit on entries. AI answers up to %d times a day." % FREE_DAILY),
     ("pro", "Novi Pro", "Novi Pro",
-     "%s／月或 %s／年。一樣的 Novi，AI 每天 %d 次，排計畫用更強的模型。" % (PRO_MONTH, PRO_YEAR, PRO_DAILY),
-     "%s a month or %s a year. The same Novi, with %d AI answers a day and a stronger model for planning." % (PRO_MONTH, PRO_YEAR, PRO_DAILY)),
+     "%s／月或 %s／年。一樣的 Novi，免費版約 %d 倍的 AI 用量，還有更強大的模型。" % (PRO_MONTH, PRO_YEAR, PRO_TIMES),
+     "%s a month or %s a year. The same Novi, with about %d× the AI usage of Free and a more powerful model." % (PRO_MONTH, PRO_YEAR, PRO_TIMES)),
 ]
 plans = "\n".join('        <div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="%s"' % c if c else "", both(tz, te), both(dz, de))
                   for c, tz, te, dz, de in PLANS)
@@ -520,7 +522,7 @@ document.documentElement.dataset.lang = l; document.documentElement.lang = l ===
   <section class="pricing" id="pricing" aria-labelledby="price-h">
     <div class="wrap">
       <h2 id="price-h">{both("免費開始。", "Free to start.")}</h2>
-      {both("Novi 免費下載。Novi 2.0 起，會先幫你排好時間的 AI 秘書也免費，每天 %d 次；2.0 以前的版本，AI 秘書屬於 Novi Pro。Novi Pro 每天 %d 次，排計畫用更強的模型。各地價格以 App Store 顯示為準。" % (FREE_DAILY, PRO_DAILY), "Novi is free to download. From Novi 2.0, so is the AI secretary, the part that plans ahead for you, %d times a day; before 2.0, the AI secretary comes with Novi Pro. Novi Pro gives you %d a day and plans with a stronger model. The App Store shows the price for your region." % (FREE_DAILY, PRO_DAILY), "p", "sub")}
+      {both("Novi 免費下載。Novi 2.0 起，會先幫你排好時間的 AI 秘書也免費，每天 %d 次；2.0 以前的版本，AI 秘書屬於 Novi Pro。Novi Pro 有免費版約 %d 倍的 AI 用量，還有更強大的模型。各地價格以 App Store 顯示為準。" % (FREE_DAILY, PRO_TIMES), "Novi is free to download. From Novi 2.0, so is the AI secretary, the part that plans ahead for you, %d times a day; before 2.0, the AI secretary comes with Novi Pro. Novi Pro gives you about %d× the AI usage of Free and a more powerful model. The App Store shows the price for your region." % (FREE_DAILY, PRO_TIMES), "p", "sub")}
       <dl class="plans">
 {plans}
       </dl>
